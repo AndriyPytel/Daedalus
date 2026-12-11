@@ -2,11 +2,12 @@
 A RoomPlan scan (an encoded `CapturedStructure`, version 2, metres, y up) turned into the Arch objects of a one-storey flat, with no model involved.
 
 `plan` reads the JSON into millimetres in FreeCAD's frame (X = scan x, Y = minus scan z, Z up from the lowest wall base) and `build` makes Site, Building, Level, Walls, Doors, Windows and one Space per entry of `rooms`.
-RoomPlan walls have no thickness, so every wall gets `WALL_THICKNESS`; walls of one direction less than `FACE_GAP` apart that overlap by more than half the shorter are two faces of one partition and become one wall; `openings` are not imported.
+RoomPlan walls have no thickness, so every wall gets `WALL_THICKNESS`; walls of one direction less than `FACE_GAP` apart that overlap by more than half the shorter are two faces of one partition and become one wall; `openings` (passages with no door leaf) are cut through their wall as Windows of preset "Opening only".
 """
 import numpy
 
-VERSIONS = (2,)
+from service.scan_format import VERSIONS
+
 WALL_THICKNESS = 100.0
 FACE_GAP = 0.5
 
@@ -73,7 +74,7 @@ def _groups(walls):
 
 
 def plan(scan):
-    """The flat in millimetres: `walls` (`ids`, `a`, `b`, `height`, `base`), `doors` and `windows` (`wall` index, `center`, `width`, `height`, `sill`) and `rooms` (`name`, `corners`, `height`)."""
+    """The flat in millimetres: `walls` (`ids`, `a`, `b`, `height`, `base`), `doors`, `windows` and `passages` (`wall` index, `center`, `width`, `height`, `sill`) and `rooms` (`name`, `corners`, `height`)."""
     if scan.get("version") not in VERSIONS:
         raise UnsupportedScan("unsupported scan version %r; supported: %s" % (scan.get("version"), ", ".join(map(str, VERSIONS))))
     floor_y = min(_matrix(w["transform"])[1, 3] - w["dimensions"][1] / 2 for w in scan["walls"])
@@ -98,7 +99,8 @@ def plan(scan):
         corners = _matrix(room["floors"][0]["transform"]) @ numpy.array([[c[0], c[1], 0.0, 1.0] for c in room["floors"][0]["polygonCorners"]]).T
         rooms.append({"name": " + ".join(section["label"] for section in room["sections"]),
                       "corners": [_plan_point(point) for point in corners[:3].T], "height": top})
-    return {"walls": walls, "doors": openings(scan["doors"]), "windows": openings(scan["windows"]), "rooms": rooms}
+    return {"walls": walls, "doors": openings(scan["doors"]), "windows": openings(scan["windows"]),
+            "passages": openings(scan["openings"]), "rooms": rooms}
 
 
 def build(document, flat):
@@ -128,6 +130,7 @@ def build(document, flat):
 
     doors = [opening(item, "Door", "Simple door") for item in flat["doors"]]
     windows = [opening(item, "Window", "Open 1-pane") for item in flat["windows"]]
+    passages = [opening(item, "Opening Element", "Opening only") for item in flat["passages"]]
     spaces = []
     for room in flat["rooms"]:
         points = [vector(p[0], p[1], 0) for p in room["corners"]]
@@ -137,7 +140,7 @@ def build(document, flat):
         space = Arch.makeSpace(shape)
         space.Label = room["name"]
         spaces.append(space)
-    level.Group = walls + doors + windows + spaces
+    level.Group = walls + doors + windows + passages + spaces
     building.Group = [level]
     site.Group = [building]
     document.recompute()

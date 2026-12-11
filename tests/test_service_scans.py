@@ -9,8 +9,7 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-from core import scan
-from service import db, scan_format
+from service import db
 from service.app import app
 from service.blobs_api import ROOT_VARIABLE
 from test_service_postgres import _admin_url, conn, database_url, repo  # noqa: F401
@@ -45,5 +44,10 @@ def test_a_scan_of_another_version_is_refused_and_creates_no_session(api, body):
     assert api.get("/v1/sessions").json()["data"] == []
 
 
-def test_the_importer_reads_the_versions_the_gateway_lets_through():
-    assert scan_format.VERSIONS == scan.VERSIONS
+def test_a_scan_json_attached_to_a_run_goes_to_the_worker_as_any_attachment(api, database_url):
+    blob = api.post("/v1/blobs", params={"name": "scan.json"}, content=open(PATH, "rb").read()).json()
+    posted = api.post("/v1/runs", json={"prompt": "attachments", "attachments": [blob["id"]]})
+    run = final(api, posted.json()["id"])
+    with db.connect(database_url) as conn:
+        kinds = [row[0] for row in conn.execute("SELECT type FROM events WHERE run_id = %s", (run["id"],))]
+    assert "received" in kinds and "scanned" not in kinds

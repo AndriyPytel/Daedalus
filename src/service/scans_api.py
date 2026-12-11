@@ -30,5 +30,5 @@ async def start_scan(request: Request, owner=Depends(current_owner), repo=Depend
     blob = store_upload(repo, store, owner, SCAN_NAME, data)
     settings = resolve(repo.list_preferences(owner), {})
     run, _ = repo.start_run(owner, "Import the scan", [blob["id"]], None, None, False, False)
-    request.app.state.pool.submit(owner, run["session_id"], run["id"], run["prompt"], run["attachments"], False, False, settings)
+    request.app.state.pool.submit(owner, run["session_id"], run["id"], run["prompt"], run["attachments"], False, False, settings, scan=True)
     return run

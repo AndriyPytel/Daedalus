@@ -34,14 +34,15 @@ def of(client, kind):
 def test_the_document_holds_walls_of_100_mm_doors_windows_and_a_space_per_room(client):
     walls = of(client, "Wall")
     assert len(walls) == 23 and {wall.Width.Value for wall in walls} == {100.0}
-    assert len(of(client, "Window")) == 13
+    assert len(of(client, "Window")) == 15
+    assert len([obj for obj in of(client, "Window") if obj.IfcType == "Opening Element"]) == 2
     assert sorted(space.Label.rstrip("0123456789") for space in of(client, "Space")) == sorted(
         ["bedroom", "livingRoom + kitchen", "bathroom", "bathroom", "livingRoom"])
 
 
 def test_every_door_and_window_cuts_the_wall_that_hosts_it(client):
     hosted = [obj for obj in of(client, "Window") if obj.Hosts]
-    assert len(hosted) == 13
+    assert len(hosted) == 15
     assert all(obj.Shape.isValid() for obj in of(client, "Wall"))
     assert any(obj.Shape.Volume < obj.Base.Shape.Length * obj.Height.Value * obj.Width.Value - 1 for obj in of(client, "Wall"))
 

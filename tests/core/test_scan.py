@@ -25,6 +25,7 @@ def flat(tykha):
 def test_the_flat_has_every_door_and_window_and_one_room_per_scanned_room(flat):
     assert len(flat["doors"]) == 4
     assert len(flat["windows"]) == 9
+    assert len(flat["passages"]) == 2
     assert [room["name"] for room in flat["rooms"]] == ["bedroom", "livingRoom + kitchen", "bathroom", "bathroom", "livingRoom"]
 
 

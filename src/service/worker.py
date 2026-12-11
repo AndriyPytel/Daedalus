@@ -1,6 +1,6 @@
 """
-The worker process, launched as `python -m service.worker`: the only service module that reaches the engine, and only through the public names of `sdk`; it reads `send` (a prompt, base64 attachments, for its first send the `restore` of a replaced worker, `interactive`, `confirm` and the resolved settings), `cancel` and `answer` lines from stdin while a Run is in progress and writes `ready`, `event`, `question`, `blob`, `done` and `error` lines to the real stdout.
-A send with an attachment named `scan.json` builds that scan's flat with no model call instead of running the prompt, and a Run sent `interactive` asks about an Owned Object through the channel and waits for its `answer`, any other decides alone, and an Owned Object `confirm` is refused unless the Run was sent `confirm`.
+The worker process, launched as `python -m service.worker`: the only service module that reaches the engine, and only through the public names of `sdk`; it reads `send` (a prompt, base64 attachments, for its first send the `restore` of a replaced worker, `interactive`, `confirm`, `scan` and the resolved settings), `cancel` and `answer` lines from stdin while a Run is in progress and writes `ready`, `event`, `question`, `blob`, `done` and `error` lines to the real stdout.
+A send flagged `scan` builds the flat of its one attachment with no model call instead of running the prompt, and a Run sent `interactive` asks about an Owned Object through the channel and waits for its `answer`, any other decides alone, and an Owned Object `confirm` is refused unless the Run was sent `confirm`.
 After a send, cancelled or not, the STEP when the model has a solid and the FCStd checkpoint go out as `blob` lines, and anything else the engine prints goes to stderr.
 """
 import base64
@@ -11,7 +11,6 @@ import sys
 import tempfile
 import threading
 
-from service.scan_format import SCAN_NAME
 from sdk import Client, set_api_keys, set_base_urls, set_effort, set_last_model
 
 
@@ -141,9 +140,8 @@ def main():
                     paths.append(os.path.join(directory, item["name"]))
                     with open(paths[-1], "wb") as out:
                         out.write(base64.b64decode(item["content"]))
-                scan = next((item for item in job.get("attachments", ()) if item["name"] == SCAN_NAME), None)
-                if scan is not None:
-                    client.import_scan(json.loads(base64.b64decode(scan["content"])))
+                if job.get("scan"):
+                    client.import_scan(json.loads(base64.b64decode(job["attachments"][0]["content"])))
                 else:
                     client.send(job["prompt"], attachments=paths,
                                 cancelled=stop_condition(cancelled, budget))
