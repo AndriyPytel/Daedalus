@@ -72,6 +72,9 @@ def initialize(addon_path):
         from Mod import DaedalusPreferences
         App.Console.PrintMessage("[DEBUG] DaedalusPreferences module loaded to register preference page.\n")
 
+        from bridge import arch_view_providers
+        arch_view_providers.install()
+
         # 5. Dock the chat on the main window. There is no workbench of ours
         #    to switch to; the dock is a fixture of the window itself.
         #    FreeCAD may not have built the window yet at this point; the
