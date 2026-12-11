@@ -31,8 +31,8 @@ class WorkerPool:
         self._reaper.start()
 
     def submit(self, owner_id, session_id, run_id, prompt, attachments=(), interactive=False, confirm=False,
-               settings=None):
-        job = (owner_id, session_id, run_id, prompt, attachments, interactive, confirm, settings)
+               settings=None, scan=False):
+        job = (owner_id, session_id, run_id, prompt, attachments, interactive, confirm, settings, scan)
         threading.Thread(target=self._launch, args=(job,), daemon=True).start()
 
     def cancel(self, owner_id, session_id, run_id):
@@ -125,7 +125,7 @@ class WorkerPool:
         return restore
 
     def _launch(self, job, reserved=False):
-        owner_id, session_id, run_id, prompt, attachments, interactive, confirm, settings = job
+        owner_id, session_id, run_id, prompt, attachments, interactive, confirm, settings, scan = job
         slot, parked = reserved, False
         try:
             with self._lock_of(session_id):
@@ -147,7 +147,7 @@ class WorkerPool:
                     worker.start()
                     self._workers[session_id] = worker
                 self._settle(owner_id, session_id)
-                worker.send(prompt, run_id, attachments, interactive, confirm, settings, restore)
+                worker.send(prompt, run_id, attachments, interactive, confirm, settings, restore, scan)
         except Exception as error:
             with db.connect(self._url) as conn:
                 Repository(conn).fail_run(owner_id, run_id, "%s: %s" % (type(error).__name__, error))

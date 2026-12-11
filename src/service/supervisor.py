@@ -68,7 +68,7 @@ class Worker:
             self.stop(timeout=0)
             raise RuntimeError("the worker %r did not become ready" % self._argv)
 
-    def send(self, prompt, run_id=None, attachments=(), interactive=False, confirm=False, settings=None, restore=None):
+    def send(self, prompt, run_id=None, attachments=(), interactive=False, confirm=False, settings=None, restore=None, scan=False):
         files = [self._attachment(blob_id) for blob_id in attachments]
         with self._lock:
             if not self.alive:
@@ -81,7 +81,7 @@ class Worker:
             self._run_id, self._last_kind = run_id, None
             self._interactive, self._cancelling = interactive, False
         self._write(op="send", prompt=prompt, attachments=files, interactive=interactive, confirm=confirm,
-                    settings=settings or {}, **({"restore": restore} if restore else {}))
+                    settings=settings or {}, scan=scan, **({"restore": restore} if restore else {}))
         return run_id
 
     def cancel(self, run_id):

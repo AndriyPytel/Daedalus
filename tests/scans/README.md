@@ -1,0 +1,3 @@
+# Real RoomPlan scans
+
+`tykha-2026-12-11.json`: flat Tykha, the owner's flat, which is also measured with a laser for the accuracy check. Scanned 2026-12-11 on an iPhone 15 Pro with the Daedalus Scan dev build, five rooms one after another, merged by `StructureBuilder`. Taken from the app container through Xcode, never sent. `rooms[].coreModel` (an opaque base64 blob) is removed; everything else is the app's JSON as written.

@@ -18,6 +18,7 @@ from service.blobstore import LocalBlobStore
 from service.pool import WorkerPool
 from service.preferences_api import router as preferences_router
 from service.repository import Repository
+from service.scans_api import router as scans_router
 
 WORKER_ARGV = "DAEDALUS_WORKER_ARGV"
 MAX_SESSIONS = "DAEDALUS_MAX_SESSIONS"
@@ -48,3 +49,4 @@ problem.install(app)
 app.include_router(router, prefix="/v1")
 app.include_router(blobs_router, prefix="/v1")
 app.include_router(preferences_router, prefix="/v1")
+app.include_router(scans_router, prefix="/v1")
