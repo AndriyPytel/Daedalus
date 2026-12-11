@@ -2,8 +2,10 @@
 Level 2 -- `Client.import_scan` turns each scan of flat Tykha into a joined floor plan whose every number is a cell of the Spreadsheet `Dimensions`, with no model asked.
 """
 import json
+import math
 import os
 
+import FreeCAD
 import pytest
 
 from core import scan
@@ -15,7 +17,7 @@ from core.llm import ScriptedLLMClient
 pytestmark = pytest.mark.freecad
 
 DIRECTORY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scans")
-SAMPLES = ["tykha-2026-12-11", "tykha-2026-12-11-one-pass"]
+SAMPLES = ["tykha-2026-12-11", "tykha-2026-12-11-one-pass", "tykha-2026-12-11-app-one-pass"]
 
 
 class NoModel:
@@ -57,6 +59,10 @@ def edit(client, alias, new):
     client.document.recompute()
 
 
+def first_free(flat):
+    return next(n for n, w in enumerate(flat["walls"], 1) if not w["driven"] and w["axis"] != "t")
+
+
 def joined_pairs(flat):
     return {tuple(sorted((i, end[0]))) for i, wall in enumerate(flat["walls"]) for end in wall["ends"] if end}
 
@@ -74,7 +80,7 @@ def test_the_dimensions_sheet_holds_a_row_per_wall_door_window_and_opening(impor
 
 def test_a_longer_wall_moves_the_walls_joined_to_it_and_the_corners_stay_closed(imported):
     client, flat = imported
-    number = max((n for n, w in enumerate(flat["walls"], 1) if not w["driven"]), key=lambda n: flat["walls"][n - 1]["length"])
+    number = first_free(flat)
     walls = of(client, "Wall")
     before = walls[number - 1].Length.Value
     touching = {pair for pair in joined_pairs(flat) if walls[pair[0]].Shape.distToShape(walls[pair[1]].Shape)[0] < 1e-3}
@@ -100,16 +106,40 @@ def test_every_room_is_a_flat_space_named_by_its_section(imported):
     client, flat = imported
     spaces = of(client, "Space")
     assert all(s.Shape.BoundBox.ZLength <= scan.SPACE_THICKNESS and s.Area.Value == pytest.approx(s.Shape.Volume / scan.SPACE_THICKNESS) for s in spaces)
-    assert {part for s in spaces for part in s.Label.rstrip("0123456789").split(" + ")} <= {s["label"] for s in flat["sections"]}
+    assert {part for s in spaces for part in s.Label.rstrip("0123456789").split(" + ")} <= {s["label"] for s in flat["sections"]} | {"Room"}
 
 
-def test_the_one_pass_flat_has_one_space_per_section():
+@pytest.mark.parametrize("name", SAMPLES[1:])
+def test_the_one_pass_flat_has_one_space_per_section(name):
     from sdk import NO_KERNEL, Client
 
     made = Client(kernel=NO_KERNEL, llm=NoModel())
-    made.import_scan(load(SAMPLES[1]))
-    assert sorted(s.Label for s in of(made, "Space")) == ["bathroom", "bedroom", "kitchen", "livingRoom"]
+    made.import_scan(load(name))
+    labels = sorted(s.Label for s in of(made, "Space"))
     made.close()
+    assert [l for l in labels if l != "Room"] == ["bathroom", "bedroom", "kitchen", "livingRoom"]
+    assert labels.count("Room") == (name == SAMPLES[2])
+
+
+def test_a_wall_off_the_axes_is_built_at_its_own_angle(imported):
+    client, flat = imported
+    walls = of(client, "Wall")
+    for number, wall in enumerate(flat["walls"], 1):
+        if wall["axis"] == "t":
+            direction = walls[number - 1].Placement.Rotation.multVec(FreeCAD.Vector(1, 0, 0))
+            assert math.degrees(math.atan2(direction.y, direction.x)) % 360 == pytest.approx(wall["angle"], abs=0.1)
+            assert walls[number - 1].Length.Value == wall["length"]
+
+
+def test_the_spaces_follow_the_walls_when_a_length_cell_is_edited(imported):
+    client, flat = imported
+    number = first_free(flat)
+    before = sum(s.Area.Value for s in of(client, "Space"))
+    edit(client, "wall_%d_length" % number, flat["walls"][number - 1]["length"] + 700)
+    spaces = of(client, "Space")
+    assert sum(s.Area.Value for s in spaces) != pytest.approx(before, rel=1e-3)
+    for s in spaces:
+        assert s.Area.Value == pytest.approx(s.Shape.Volume / scan.SPACE_THICKNESS)
 
 
 def test_the_tree_shows_only_the_building_parts_and_the_sheet(imported):

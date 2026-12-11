@@ -1,7 +1,7 @@
 """
 A RoomPlan scan (an encoded `CapturedStructure`, version 2, metres, y up) becomes a one-storey flat of Arch objects with no model involved, every dimension of which lives in the Spreadsheet `Dimensions`.
-`plan` reads the JSON into millimetres in FreeCAD's frame, turns the flat so its longest wall runs along X, merges the faces of one wall (less than `FACE_GAP` apart, `CLUSTER` of one line), joins wall ends within `JOIN` of the wall they meet and refuses a wall off the axes by more than `ANGLE_TOL` degrees.
-A wall's length is a constant cell on a spanning tree of the plan and a difference of gridline cells elsewhere, so editing a constant cell moves the walls joined to it and keeps every corner closed; Spaces are cut once from the built walls, `SPACE_THICKNESS` thick so that IFC still exports them, and do not follow later edits.
+`plan` reads the JSON into millimetres in FreeCAD's frame, turns the flat so its longest wall runs along X, merges the faces of one wall (less than `FACE_GAP` apart, `CLUSTER` of one line) and joins wall ends within `JOIN` of the wall they meet; a wall off the axes by more than `ANGLE_TOL` degrees stays a free wall with its own start, angle and length cells, joined to nothing.
+A wall's length is a constant cell on a spanning tree of the plan and a difference of gridline cells elsewhere, so editing a constant cell moves the walls joined to it and keeps every corner closed; each Space is a `RoomFloor` that recuts its outline from the wall footprints on every recompute, `SPACE_THICKNESS` thick so that IFC still exports it.
 """
 import math
 
@@ -87,12 +87,20 @@ def _turn(angle):
     return numpy.array([[c, s], [-s, c]])
 
 
+def _tilt(d):
+    return math.degrees(math.atan2(min(abs(d[0]), abs(d[1])), max(abs(d[0]), abs(d[1]))))
+
+
+def _free_wall(wall, turn):
+    a, b = turn @ wall["a"], turn @ wall["b"]
+    d = b - a
+    return {**{k: v for k, v in wall.items() if k not in ("a", "b")}, "axis": "t", "x": float(round(a[0])), "y": float(round(a[1])), "angle": round(math.degrees(math.atan2(d[1], d[0])) % 360, 1),
+            "length": float(round(numpy.linalg.norm(d))), "ends": [None, None], "driven": False, "unit": d / numpy.linalg.norm(d)}
+
+
 def _axis_wall(wall, turn):
     a, b = turn @ wall["a"], turn @ wall["b"]
     d = b - a
-    tilt = math.degrees(math.atan2(min(abs(d[0]), abs(d[1])), max(abs(d[0]), abs(d[1]))))
-    if tilt > ANGLE_TOL:
-        raise UnsupportedScan("a wall is %.1f degrees off the axes of the flat; only rectilinear flats are supported" % tilt)
     axis = "h" if abs(d[0]) >= abs(d[1]) else "v"
     along, cross = (0, 1) if axis == "h" else (1, 0)
     return {**wall, "axis": axis, "lo": min(a[along], b[along]), "hi": max(a[along], b[along]),
@@ -173,7 +181,7 @@ def _tree(nodes, edges):
 
 
 def plan(scan):
-    """The flat in millimetres: `walls` (`ids`, `axis`, `cross`, `a`, `b` gridline names, `thickness`, `height`, `base`, `driven`, `ends` of (wall, corner) or None), `grid` (gridline name, value, (from gridline, wall, sign) or None) in an order every line follows its parent, `doors`, `windows` and `passages` (`wall`, `width`, `height`, `sill`, `position` from the wall's `a` end) and `sections` (`label`, `point`)."""
+    """The flat in millimetres: `walls` (`ids`, `axis` h, v or t for a free wall with `x`, `y`, `angle` instead of gridlines, `cross`, `a`, `b` gridline names, `thickness`, `height`, `base`, `driven`, `ends` of (wall, corner) or None), `grid` (gridline name, value, (from gridline, wall, sign) or None) in an order every line follows its parent, `doors`, `windows` and `passages` (`wall`, `width`, `height`, `sill`, `position` from the wall's `a` end) and `sections` (`label`, `point`)."""
     if scan.get("version") not in VERSIONS:
         raise UnsupportedScan("unsupported scan version %r; supported: %s" % (scan.get("version"), ", ".join(map(str, VERSIONS))))
     floor_y = min(_matrix(w["transform"])[1, 3] - w["dimensions"][1] / 2 for w in scan["walls"])
@@ -183,12 +191,14 @@ def plan(scan):
     lead = max(merged, key=lambda w: numpy.linalg.norm(w["b"] - w["a"]))
     direction = lead["b"] - lead["a"]
     turn = _turn(math.atan2(direction[1], direction[0]))
-    walls = [_axis_wall(w, turn) for w in merged]
+    tilted = [w for w in merged if _tilt(turn @ (w["b"] - w["a"])) > ANGLE_TOL]
+    free = [_free_wall(w, turn) for w in tilted]
+    walls = [_axis_wall(w, turn) for w in merged if not any(w is t for t in tilted)]
     walls = _pieces_of_one_wall([w for w in walls if not _absorbed(w, walls)])
-    host = {wall_id: index for index, wall in enumerate(walls) for wall_id in wall["ids"]}
+    host = {wall_id: index for index, wall in enumerate(walls + free) for wall_id in wall["ids"]}
 
     surfaces = {kind: [_surface(item, floor_y) for item in scan[kind]] for kind in ("doors", "windows", "openings")}
-    for index, wall in enumerate(walls):
+    for index, wall in enumerate(walls + free):
         depths = [s["depth"] for items in surfaces.values() for s in items if host[s["parent"]] == index]
         wall["thickness"] = float(round(max(depths))) if depths and max(depths) > 0 else WALL_THICKNESS
 
@@ -202,7 +212,7 @@ def plan(scan):
                 walls[members[i]]["cross_node"] = name
             cross_nodes[name] = value
     nodes = dict(cross_nodes)
-    free = 0
+    loose = 0
     for index, wall in enumerate(walls):
         other_axis, family = ("v", "x") if wall["axis"] == "h" else ("h", "y")
         picks = []
@@ -220,8 +230,8 @@ def plan(scan):
         ends = []
         for end, at, best in zip(("a_node", "b_node"), (wall["lo"], wall["hi"]), picks):
             if best is None:
-                free += 1
-                wall[end] = "grid_%s_f%d" % (family, free)
+                loose += 1
+                wall[end] = "grid_%s_f%d" % (family, loose)
                 nodes[wall[end]] = float(round(at))
                 ends.append(None)
             else:
@@ -254,6 +264,7 @@ def plan(scan):
     value = {name: v for name, v, _ in grid}
     for wall in walls:
         wall["length"] = value[wall["b"]] - value[wall["a"]]
+    walls = walls + free
 
     found = {"doors": [], "windows": [], "openings": []}
     for kind, items in surfaces.items():
@@ -261,28 +272,34 @@ def plan(scan):
             index = host[s["parent"]]
             wall = walls[index]
             point = turn @ s["center"]
-            at = point[0] if wall["axis"] == "h" else point[1]
+            if wall["axis"] == "t":
+                at, start = (point - numpy.array([wall["x"], wall["y"]])) @ wall["unit"], 0.0
+            else:
+                at, start = point[0] if wall["axis"] == "h" else point[1], value[wall["a"]]
             found[kind].append({"wall": index, "width": float(round(s["width"])), "height": float(round(s["height"])),
-                                "sill": float(round(s["base"])), "position": float(round(at - s["width"] / 2 - value[wall["a"]]))})
+                                "sill": float(round(s["base"])), "position": float(round(at - s["width"] / 2 - start))})
     sections = [{"label": s["label"], "point": turn @ _plan_point(s["center"])} for s in scan["sections"]]
     return {"walls": walls, "grid": grid, "doors": found["doors"], "windows": found["windows"], "passages": found["openings"],
             "sections": sections}
 
 
 def _cell(row, column):
-    return "%s%d" % ("ABCDE"[column], row)
+    return "%s%d" % ("ABCDEFG"[column], row)
 
 
 def _sheet(document, flat):
     sheet = document.addObject("Spreadsheet::Sheet", "Dimensions")
     row = 1
-    for column, title in enumerate(("Wall", "Length", "Thickness", "Height")):
+    for column, title in enumerate(("Wall", "Length", "Thickness", "Height", "X", "Y", "Angle")):
         sheet.set(_cell(row, column), title)
     for number, wall in enumerate(flat["walls"], 1):
         row += 1
         sheet.set(_cell(row, 0), "Wall %d" % number)
         length = "=%s - %s" % (wall["b"], wall["a"]) if wall["driven"] else "%g" % wall["length"]
-        for column, (field, value) in enumerate((("length", length), ("thickness", "%g" % wall["thickness"]), ("height", "%g" % wall["height"])), 1):
+        cells = [("length", length), ("thickness", "%g" % wall["thickness"]), ("height", "%g" % wall["height"])]
+        if wall["axis"] == "t":
+            cells += [("x", "%g" % wall["x"]), ("y", "%g" % wall["y"]), ("angle", "%g deg" % wall["angle"])]
+        for column, (field, value) in enumerate(cells, 1):
             sheet.set(_cell(row, column), value)
             sheet.setAlias(_cell(row, column), "wall_%d_%s" % (number, field))
     row += 2
@@ -315,36 +332,64 @@ def _reach(flat, wall, end):
     return flat["walls"][joined[0]]["thickness"] / 2 if joined and joined[1] else 0.0
 
 
-def _rooms(document, flat):
+def _regions(walls):
+    """The closed regions of the floor that the footprints of the Arch *walls* leave free, as faces at z = 0, the open outside left out."""
     import FreeCAD
     import Part
 
     vector = FreeCAD.Vector
-    value = {name: v for name, v, _ in flat["grid"]}
     footprints = []
-    for wall in flat["walls"]:
-        start, end = value[wall["a"]] - _reach(flat, wall, 0), value[wall["b"]] + _reach(flat, wall, 1)
-        low, high = value[wall["cross"]] - wall["thickness"] / 2, value[wall["cross"]] + wall["thickness"] / 2
-        corners = [(start, low), (end, low), (end, high), (start, high)] if wall["axis"] == "h" else [(low, start), (high, start), (high, end), (low, end)]
-        points = [vector(x, y, 0) for x, y in corners]
+    for wall in walls:
+        half = (wall.Length.Value / 2, wall.Width.Value / 2)
+        corners = [wall.Placement.Rotation.multVec(vector(x * half[0], y * half[1], 0)) + wall.Placement.Base for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        points = [vector(c.x, c.y, 0) for c in corners]
         footprints.append(Part.Face(Part.makePolygon(points + points[:1])))
     bound = Part.makeCompound(footprints).BoundBox
     x0, y0, x1, y1 = bound.XMin - 1000, bound.YMin - 1000, bound.XMax + 1000, bound.YMax + 1000
     points = [vector(x0, y0, 0), vector(x1, y0, 0), vector(x1, y1, 0), vector(x0, y1, 0)]
     outside = Part.Face(Part.makePolygon(points + points[:1]))
-    spaces = []
-    for face in outside.cut(footprints[0].fuse(footprints[1:])).Faces:
-        if face.BoundBox.XMin <= x0 + 1 or face.Area < MIN_ROOM_AREA:
-            continue
-        names = [s["label"] for s in flat["sections"] if face.isInside(vector(s["point"][0], s["point"][1], 0), 1e-6, True)]
-        import Arch
+    return [face for face in outside.cut(footprints[0].fuse(footprints[1:])).Faces if face.BoundBox.XMin > x0 + 1 and face.Area >= MIN_ROOM_AREA]
 
-        space = Arch.makeSpace()
-        space.Label = " + ".join(names) or "Room"
-        space.Shape = face.extrude(vector(0, 0, SPACE_THICKNESS))
-        space.Area = face.Area
+
+class RoomFloor:
+    """The free region of the floor holding `Seed`, among those the footprints of `Walls` enclose, recut on every recompute so that a Space based on it follows its walls."""
+
+    def __init__(self, obj):
+        obj.Proxy = self
+        obj.addProperty("App::PropertyLinkList", "Walls")
+        obj.addProperty("App::PropertyVector", "Seed")
+
+    def execute(self, obj):
+        import FreeCAD
+
+        seed = FreeCAD.Vector(obj.Seed.x, obj.Seed.y, 0)
+        face = next(f for f in _regions(obj.Walls) if f.isInside(seed, 1e-6, True))
+        obj.Shape = face.extrude(FreeCAD.Vector(0, 0, SPACE_THICKNESS))
+
+
+def _rooms(document, flat, walls):
+    import Arch
+    import FreeCAD
+
+    vector = FreeCAD.Vector
+    spaces = []
+    for face in _regions(walls):
+        inside = [s for s in flat["sections"] if face.isInside(vector(s["point"][0], s["point"][1], 0), 1e-6, True)]
+        vertices, triangles = face.tessellate(1.0)
+        largest = max(triangles, key=lambda t: _triangle_area([vertices[i] for i in t]))
+        floor = document.addObject("Part::FeaturePython", "RoomFloor")
+        RoomFloor(floor)
+        floor.Walls = walls
+        floor.Seed = vector(inside[0]["point"][0], inside[0]["point"][1], 0) if inside else sum((vertices[i] for i in largest), vector(0, 0, 0)) * (1 / 3)
+        space = Arch.makeSpace(floor)
+        space.Label = " + ".join(s["label"] for s in inside) or "Room"
+        floor.Visibility = False
         spaces.append(space)
     return spaces
+
+
+def _triangle_area(points):
+    return (points[1] - points[0]).cross(points[2] - points[0]).Length
 
 
 def build(document, flat):
@@ -365,22 +410,31 @@ def build(document, flat):
     walls = []
     for number, wall in enumerate(flat["walls"], 1):
         obj = Arch.makeWall(None, length=1000, width=wall["thickness"], height=wall["height"], align="Center")
-        obj.Placement = FreeCAD.Placement(vector(0, 0, wall["base"]), FreeCAD.Rotation(vector(0, 0, 1), 0 if wall["axis"] == "h" else 90))
+        obj.Placement = FreeCAD.Placement(vector(0, 0, wall["base"]), FreeCAD.Rotation(vector(0, 0, 1), 90 if wall["axis"] == "v" else 0))
+        obj.setExpression("Width", sheet("wall_%d_thickness" % number))
+        obj.setExpression("Height", sheet("wall_%d_height" % number))
+        walls.append(obj)
+        if wall["axis"] == "t":
+            half = "%s / 2" % sheet("wall_%d_length" % number)
+            angle = sheet("wall_%d_angle" % number)
+            obj.setExpression("Length", sheet("wall_%d_length" % number))
+            obj.setExpression("Placement.Rotation.Angle", angle)
+            obj.setExpression("Placement.Base.x", "%s + %s * cos(%s)" % (sheet("wall_%d_x" % number), half, angle))
+            obj.setExpression("Placement.Base.y", "%s + %s * sin(%s)" % (sheet("wall_%d_y" % number), half, angle))
+            continue
         before, after = reach(wall, 0), reach(wall, 1)
         along = "(%s - %s + %s + %s) / 2" % (sheet(wall["a"]), before, sheet(wall["b"]), after)
         cross = sheet(wall["cross"])
         obj.setExpression("Length", "%s + %s + %s" % (sheet("wall_%d_length" % number), before, after))
-        obj.setExpression("Width", sheet("wall_%d_thickness" % number))
-        obj.setExpression("Height", sheet("wall_%d_height" % number))
         obj.setExpression("Placement.Base.x", along if wall["axis"] == "h" else cross)
         obj.setExpression("Placement.Base.y", cross if wall["axis"] == "h" else along)
-        walls.append(obj)
 
     openings = []
     for kind, label in OPENINGS:
         for number, item in enumerate(flat[kind], 1):
             wall = flat["walls"][item["wall"]]
-            x = vector(1, 0, 0) if wall["axis"] == "h" else vector(0, 1, 0)
+            theta = math.radians(wall["angle"]) if wall["axis"] == "t" else (0 if wall["axis"] == "h" else math.pi / 2)
+            x = vector(math.cos(theta), math.sin(theta), 0)
             up = vector(0, 0, 1)
             rotation = FreeCAD.Rotation(x, up, x.cross(up), "ZXY")
             side = rotation.multVec(up)
@@ -391,18 +445,23 @@ def build(document, flat):
             obj.Base.Visibility = False
             key = lambda field: sheet("%s_%d_%s" % (label, number, field))
             thickness = sheet("wall_%d_thickness" % (item["wall"] + 1))
-            offset = "(%d) * %s / 2" % (round(side.x if wall["axis"] == "h" else side.y), thickness)
-            start = "%s + %s" % (sheet(wall["a"]), key("position"))
-            near = "%s + %s" % (sheet(wall["cross"]), "(%d) * %s / 2" % (round(side.y if wall["axis"] == "h" else side.x), thickness))
-            obj.Base.setExpression("Placement.Base.x", start if wall["axis"] == "h" else near)
-            obj.Base.setExpression("Placement.Base.y", near if wall["axis"] == "h" else start)
+            if wall["axis"] == "t":
+                sign = round(side.y * math.cos(theta) - side.x * math.sin(theta))
+                angle, number = sheet("wall_%d_angle" % (item["wall"] + 1)), item["wall"] + 1
+                obj.Base.setExpression("Placement.Base.x", "%s + %s * cos(%s) - (%d) * sin(%s) * %s / 2" % (sheet("wall_%d_x" % number), key("position"), angle, sign, angle, thickness))
+                obj.Base.setExpression("Placement.Base.y", "%s + %s * sin(%s) + (%d) * cos(%s) * %s / 2" % (sheet("wall_%d_y" % number), key("position"), angle, sign, angle, thickness))
+            else:
+                start = "%s + %s" % (sheet(wall["a"]), key("position"))
+                near = "%s + %s" % (sheet(wall["cross"]), "(%d) * %s / 2" % (round(side.y if wall["axis"] == "h" else side.x), thickness))
+                obj.Base.setExpression("Placement.Base.x", start if wall["axis"] == "h" else near)
+                obj.Base.setExpression("Placement.Base.y", near if wall["axis"] == "h" else start)
             obj.Base.setExpression("Placement.Base.z", key("sill"))
             obj.setExpression("Width", key("width"))
             obj.setExpression("Height", key("height"))
             obj.Hosts = [walls[item["wall"]]]
             openings.append(obj)
     document.recompute()
-    level.Group = walls + openings + _rooms(document, flat)
+    level.Group = walls + openings + _rooms(document, flat, walls)
     building.Group = [level]
     site.Group = [building]
     document.recompute()
