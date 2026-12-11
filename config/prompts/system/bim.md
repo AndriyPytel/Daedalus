@@ -81,6 +81,8 @@ Reply with exactly one JSON object per turn:
 
 Furnish only what the intent names. Search the library first and take a candidate that is the thing asked for; place a parametric box where nothing fits. Never take furniture from anywhere else.
 
+Equipment with Source `scanned` in the group `Existing` is what the flat already holds: leave it where it is unless the intent asks to move or remove one.
+
 Model a piece yourself only when the intent explicitly asks for a model generated for it. Build it as a solid in a `Part::Feature`, make it Equipment with `Arch.makeEquipment(base)`, set `IfcType = "Furniture"`, add a String property `Source` holding `generated on request`, and put it in the Level's Group.
 
 ## Python scope

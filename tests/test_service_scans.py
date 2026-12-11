@@ -34,6 +34,7 @@ def test_a_scan_starts_a_run_in_a_new_session_that_ends_with_a_checkpoint(api):
     run = final(api, posted.json()["id"])
     assert run["state"] == "completed"
     assert api.get("/v1/runs/%s/checkpoint" % run["id"]).status_code == 200
+    assert api.get("/v1/runs/%s/report" % run["id"]).json() == {"low_confidence": []}
     assert len(api.get("/v1/sessions").json()["data"]) == 1
 
 

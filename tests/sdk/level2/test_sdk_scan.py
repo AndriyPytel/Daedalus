@@ -6,6 +6,8 @@ import json
 import math
 import os
 
+import numpy
+
 import FreeCAD
 import pytest
 
@@ -26,6 +28,13 @@ class NoModel:
         raise AssertionError("the importer asked the model: %s" % name)
 
 
+def doubted(scanned):
+    for kind in ("walls", "doors", "windows", "openings"):
+        for item in scanned[kind][:1]:
+            item["confidence"] = {"low": {}}
+    return scanned
+
+
 def load(name):
     with open(os.path.join(DIRECTORY, name + ".json")) as handle:
         return json.load(handle)
@@ -35,9 +44,10 @@ def load(name):
 def imported(request):
     from sdk import NO_KERNEL, Client
 
-    scanned = load(request.param)
+    scanned = doubted(load(request.param))
     made = Client(kernel=NO_KERNEL, llm=NoModel())
-    made.import_scan(scanned)
+    assert made.import_scan(scanned) == scan.report(scan.plan(scanned))
+    made.scanned = scanned
     yield made, scan.plan(scanned)
     made.close()
 
@@ -163,10 +173,34 @@ def test_a_closed_region_that_no_section_falls_in_gets_no_space(imported):
     assert len(regions) >= len(of(client, "Space"))
 
 
+def test_the_existing_group_holds_one_equipment_box_per_scanned_object_in_its_place(imported):
+    client, flat = imported
+    group = client.document.getObject("Existing")
+    boxes = group.Group
+    assert [arch_type(b) for b in boxes] == ["Equipment"] * len(flat["objects"])
+    assert [b.Label.rstrip("0123456789") for b in boxes] == [o["category"] for o in flat["objects"]]
+    assert {b.Source for b in boxes} == {"scanned"}
+    for box, item in zip(boxes, flat["objects"]):
+        assert box.Shape.Volume == pytest.approx(item["length"] * item["width"] * item["height"], rel=1e-6)
+        assert box.Shape.BoundBox.ZMin == pytest.approx(item["z"], abs=1e-6)
+    scanned = client.scanned
+    centres = [b.Shape.CenterOfMass for b in boxes]
+    metres = [numpy.array([o["transform"][12], o["transform"][14]]) * 1000.0 for o in scanned["objects"]]
+    for i, j in itertools.combinations(range(len(boxes)), 2):
+        assert math.dist(centres[i][:2], centres[j][:2]) == pytest.approx(float(numpy.linalg.norm(metres[i] - metres[j])), abs=2.0)
+
+
+def test_low_confidence_surfaces_carry_the_flag_material_and_only_they_do(imported):
+    client, flat = imported
+    named = {x["name"] for x in scan.report(flat)["low_confidence"]}
+    flagged = {o.Label for o in client.document.Objects if arch_type(o) in ("Wall", "Window") and getattr(o, "Material", None) is not None}
+    assert flagged == named and named
+
+
 def test_the_tree_shows_only_the_building_parts_and_the_sheet(imported):
     client, _ = imported
-    shown = {arch_type(o) or o.TypeId for o in client.document.Objects if o.Visibility}
-    assert shown <= {"Site", "BuildingPart", "Wall", "Window", "Space", "Spreadsheet::Sheet"}
+    shown = {arch_type(o) or o.TypeId for o in client.document.Objects if getattr(o, "Visibility", False)}
+    assert shown <= {"Site", "BuildingPart", "Wall", "Window", "Space", "Equipment", "App::DocumentObjectGroup", "Spreadsheet::Sheet"}
     assert not [o for o in client.document.Objects if o.TypeId == "Sketcher::SketchObject" and o.Visibility]
 
 
@@ -179,7 +213,7 @@ def test_the_checkpoint_reopens_with_the_same_walls_and_sheet(imported, tmp_path
     reopened = FreeCAD.openDocument(path)
     assert len([o for o in reopened.Objects if arch_type(o) == "Wall"]) == len(flat["walls"])
     assert reopened.Dimensions.TypeId == "Spreadsheet::Sheet"
-    assert {arch_type(o) or o.TypeId for o in reopened.Objects if o.Visibility} <= {"Site", "BuildingPart", "Wall", "Window", "Space", "Spreadsheet::Sheet"}
+    assert {arch_type(o) or o.TypeId for o in reopened.Objects if o.Visibility} <= {"Site", "BuildingPart", "Wall", "Window", "Space", "Equipment", "App::DocumentObjectGroup", "Spreadsheet::Sheet"}
     FreeCAD.closeDocument(reopened.Name)
 
 

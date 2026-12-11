@@ -21,6 +21,7 @@ UNSET_LICENCE = "All rights reserved"
 UNRECORDED = "author not recorded"
 PARAMETRIC = "parametric"
 GENERATED = "generated on request"
+SCANNED = "scanned"
 CACHE = os.path.expanduser("~/.cache/daedalus/furniture")
 PARTS = "Architectural Parts/"
 SIZES = {"bed": (1600, 2000, 500), "sofa": (2000, 900, 850), "table": (1600, 900, 750),
@@ -56,8 +57,8 @@ def short(source):
 
 
 def sourced(source, entries):
-    """Whether *source*, shortened, is `parametric`, `generated on request` or a file of the library's *entries*."""
-    return source in (PARAMETRIC, GENERATED) or source in entries
+    """Whether *source*, shortened, is `parametric`, `generated on request`, `scanned` or a file of the library's *entries*."""
+    return source in (PARAMETRIC, GENERATED, SCANNED) or source in entries
 
 
 def fetch(url, get):

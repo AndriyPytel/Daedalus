@@ -34,6 +34,7 @@ def main():
         if request.get("scan"):
             put(op="event", kind="scanned", at=1.0, data={"bytes": len(base64.b64decode(request["attachments"][0]["content"]))})
             put(op="blob", kind="checkpoint", name="model.FCStd", content=base64.b64encode(b"PK\x03\x04scan").decode())
+            put(op="blob", kind="report", name="report.json", content=base64.b64encode(b'{"low_confidence": []}').decode())
             put(op="done")
         elif prompt == "flags":
             put(op="event", kind="flags", at=1.0, data={"interactive": request.get("interactive"), "confirm": request.get("confirm")})

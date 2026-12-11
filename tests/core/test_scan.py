@@ -18,9 +18,17 @@ def load(name):
         return json.load(handle)
 
 
+def doubted(scanned):
+    """*scanned* with one wall, door, window and opening marked low: the samples hold no low surface."""
+    for kind in ("walls", "doors", "windows", "openings"):
+        for item in scanned[kind][:1]:
+            item["confidence"] = {"low": {}}
+    return scanned
+
+
 @pytest.fixture(scope="module", params=SAMPLES)
 def sample(request):
-    scanned = load(request.param)
+    scanned = doubted(load(request.param))
     return scanned, scan.plan(scanned)
 
 
@@ -70,6 +78,23 @@ def test_a_wall_is_as_thick_as_the_deepest_door_in_it_else_100_mm(sample):
 def test_the_sections_are_kept_by_name(sample):
     scanned, flat = sample
     assert [s["label"] for s in flat["sections"]] == [s["label"] for s in scanned["sections"]]
+
+
+def test_every_scanned_object_is_a_box_of_its_category_and_size(sample):
+    scanned, flat = sample
+    assert [(b["category"], b["length"], b["width"], b["height"]) for b in flat["objects"]] == [
+        (next(iter(o["category"])), *(round(d * 1000.0) for d in (o["dimensions"][0], o["dimensions"][2], o["dimensions"][1]))) for o in scanned["objects"]]
+
+
+def test_the_report_names_exactly_the_surfaces_the_scan_marks_low(sample):
+    scanned, flat = sample
+    low = {i["identifier"] for k in ("walls", "doors", "windows", "openings") for i in scanned[k] if "low" in i["confidence"]}
+    named = {x["name"] for x in scan.report(flat)["low_confidence"]}
+    expected = {"Wall %d" % n for n, w in enumerate(flat["walls"], 1) if low & set(w["ids"])}
+    for kind, label in scan.OPENINGS:
+        source = scanned["openings" if kind == "passages" else kind]
+        expected |= {"%s %d" % (label.capitalize(), n) for n, i in enumerate(source, 1) if i["identifier"] in low}
+    assert named == expected and named
 
 
 @pytest.mark.parametrize("version", [None, 1, 3])

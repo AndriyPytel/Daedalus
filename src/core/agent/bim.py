@@ -65,11 +65,12 @@ def length(wall):
 
 
 doc.recompute()
-objects = [o for o in doc.Objects if arch_type(o)]
+objects = [o for o in doc.Objects if arch_type(o) and hasattr(o, "Shape")]
 
 
 def solid(obj):
-    return obj.Shape if not obj.Shape.isNull() else None
+    shape = getattr(obj, "Shape", None)
+    return shape if shape is not None and not shape.isNull() else None
 
 
 def signature(obj):
@@ -287,8 +288,8 @@ def refusals(facts, index=library_index, unchanged=None):
     entries = index() if facts["equipment"] else ()
     for item in facts["equipment"]:
         if not furniture.sourced(item["source"], entries):
-            found.append("Equipment %s has Source %r, which is no file of the whitelisted library, \"%s\" or \"%s\"."
-                         % (item["label"], item["source"], furniture.PARAMETRIC, furniture.GENERATED))
+            found.append("Equipment %s has Source %r, which is no file of the whitelisted library, \"%s\", \"%s\" or \"%s\"."
+                         % (item["label"], item["source"], furniture.PARAMETRIC, furniture.GENERATED, furniture.SCANNED))
         if not item["level"]:
             found.append("Equipment %s is not under a Level. Add it to a Level's Group." % item["label"])
     ifc = facts["ifc"]

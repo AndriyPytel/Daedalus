@@ -1,7 +1,7 @@
 """
 The blob routes: an upload takes the raw body and a `name`, a download is scoped to the current owner, and another owner's blob is 404.
 
-The STEP and checkpoint of a Run are fetched by Run id.
+The STEP, report and checkpoint of a Run are fetched by Run id.
 """
 import os
 
@@ -62,3 +62,8 @@ def step(run_id: str, owner=Depends(current_owner), repo=Depends(repository), st
 @router.get("/runs/{run_id}/checkpoint")
 def checkpoint(run_id: str, owner=Depends(current_owner), repo=Depends(repository), store=Depends(blob_store)):
     return _content(repo.get_run_blob(owner, run_id, "checkpoint"), store)
+
+
+@router.get("/runs/{run_id}/report")
+def report(run_id: str, owner=Depends(current_owner), repo=Depends(repository), store=Depends(blob_store)):
+    return _content(repo.get_run_blob(owner, run_id, "report"), store)

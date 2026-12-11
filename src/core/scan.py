@@ -8,6 +8,7 @@ import math
 
 import numpy
 
+from core import furniture
 from service.scan_format import VERSIONS
 
 WALL_THICKNESS = 100.0
@@ -19,6 +20,7 @@ STUB = 1000.0
 MIN_ROOM_AREA = 5e5
 SPACE_THICKNESS = 1.0
 FOOTPRINT_MARGIN = 2.0
+LOW_COLOUR = (1.0, 0.0, 0.0)
 OPENINGS = (("doors", "door"), ("windows", "window"), ("passages", "opening"))
 PRESETS = {"doors": "Simple door", "windows": "Open 1-pane", "passages": "Opening only"}
 IFC_TYPES = {"doors": "Door", "windows": "Window", "passages": "Opening Element"}
@@ -280,6 +282,9 @@ def plan(scan):
         placed.append(_rect(free[index], value))
     walls = walls + free
 
+    low = {item["identifier"] for kind in ("walls", "doors", "windows", "openings") for item in scan[kind] if "low" in item["confidence"]}
+    for wall in walls:
+        wall["low"] = bool(low & set(wall["ids"]))
     found = {"doors": [], "windows": [], "openings": []}
     for kind, items in surfaces.items():
         for s in items:
@@ -291,10 +296,29 @@ def plan(scan):
             else:
                 at, start = point[0] if wall["axis"] == "h" else point[1], value[wall["a"]]
             found[kind].append({"wall": index, "width": float(round(s["width"])), "height": float(round(s["height"])),
-                                "sill": float(round(s["base"])), "position": float(round(at - s["width"] / 2 - start))})
+                                "sill": float(round(s["base"])), "position": float(round(at - s["width"] / 2 - start)), "low": s["id"] in low})
     sections = [{"label": s["label"], "point": turn @ _plan_point(s["center"])} for s in scan["sections"]]
     return {"walls": walls, "grid": grid, "doors": found["doors"], "windows": found["windows"], "passages": found["openings"],
-            "sections": sections}
+            "sections": sections, "objects": [_box(item, floor_y, turn) for item in scan["objects"]]}
+
+
+def _box(item, floor_y, turn):
+    m = _matrix(item["transform"])
+    width, height, depth = (round(d * 1000.0) for d in item["dimensions"])
+    unit = turn @ (_plan_point(m[:3, 0]) / 1000.0)
+    angle = math.atan2(unit[1], unit[0])
+    centre = turn @ _plan_point(m[:3, 3]) - _turn(-angle) @ numpy.array([width / 2, depth / 2])
+    return {"category": next(iter(item["category"])), "length": float(width), "width": float(depth), "height": float(height),
+            "x": float(round(centre[0])), "y": float(round(centre[1])), "z": float(round((m[1, 3] - item["dimensions"][1] / 2 - floor_y) * 1000.0)),
+            "angle": round(math.degrees(angle), 1)}
+
+
+def report(flat):
+    """The surfaces of *flat* the scan was unsure of, by the name each has in the Document: `{"low_confidence": [{"name", "kind"}]}`."""
+    named = [(wall, "Wall %d" % number, "wall") for number, wall in enumerate(flat["walls"], 1)]
+    for kind, label in OPENINGS:
+        named += [(item, "%s %d" % (label.capitalize(), number), label) for number, item in enumerate(flat[kind], 1)]
+    return {"low_confidence": [{"name": name, "kind": kind} for item, name, kind in named if item["low"]]}
 
 
 def _cell(row, column):
@@ -456,6 +480,24 @@ def _rooms(document, flat, walls):
     return spaces
 
 
+def _existing(document, flat):
+    import Arch
+    import FreeCAD
+
+    group = document.addObject("App::DocumentObjectGroup", "Existing")
+    for item in flat["objects"]:
+        base = document.addObject("Part::Box", "Box")
+        base.Length, base.Width, base.Height = item["length"], item["width"], item["height"]
+        base.Visibility = False
+        obj = Arch.makeEquipment(base, name=item["category"])
+        obj.IfcType = "Furniture"
+        obj.addProperty("App::PropertyString", "Source", "Provenance")
+        obj.Source = furniture.SCANNED
+        obj.Placement = FreeCAD.Placement(FreeCAD.Vector(item["x"], item["y"], item["z"]), FreeCAD.Rotation(FreeCAD.Vector(0, 0, 1), item["angle"]))
+        group.addObject(obj)
+    return group
+
+
 def build(document, flat):
     """Make *flat* (from `plan`) in *document* and hand the Level back."""
     import Arch
@@ -471,9 +513,14 @@ def build(document, flat):
         joined = wall["ends"][end]
         return "(%s%s / 2)" % ("" if joined[1] else "-", sheet("wall_%d_thickness" % (joined[0] + 1))) if joined else "0"
 
+    flagged = Arch.makeMaterial("Low confidence", color=LOW_COLOUR)
+    flagged.Visibility = document.getObject("MaterialContainer").Visibility = False
     walls = []
     for number, wall in enumerate(flat["walls"], 1):
         obj = Arch.makeWall(None, length=1000, width=wall["thickness"], height=wall["height"], align="Center")
+        obj.Label = "Wall %d" % number
+        if wall["low"]:
+            obj.Material = flagged
         obj.Placement = FreeCAD.Placement(vector(0, 0, wall["base"]), FreeCAD.Rotation(vector(0, 0, 1), 90 if wall["axis"] == "v" else 0))
         obj.setExpression("Width", sheet("wall_%d_thickness" % number))
         obj.setExpression("Height", sheet("wall_%d_height" % number))
@@ -506,6 +553,8 @@ def build(document, flat):
                                         placement=FreeCAD.Placement(vector(0, 0, 0), rotation))
             obj.IfcType = IFC_TYPES[kind]
             obj.Label = "%s %d" % (label.capitalize(), number)
+            if item["low"]:
+                obj.Material = flagged
             obj.Base.Visibility = False
             key = lambda field: sheet("%s_%d_%s" % (label, number, field))
             thickness = sheet("wall_%d_thickness" % (item["wall"] + 1))
@@ -525,7 +574,7 @@ def build(document, flat):
             obj.Hosts = [walls[item["wall"]]]
             openings.append(obj)
     document.recompute()
-    level.Group = walls + openings + _rooms(document, flat, walls)
+    level.Group = walls + openings + _rooms(document, flat, walls) + [_existing(document, flat)]
     building.Group = [level]
     site.Group = [building]
     document.recompute()
