@@ -11,11 +11,11 @@ import sys
 import tempfile
 import threading
 
+from service.scan_format import SCAN_NAME
 from sdk import Client, set_api_keys, set_base_urls, set_effort, set_last_model
 
 
 AFFIRMATIVE = ("y", "yes", "ok", "true")
-SCAN_NAME = "scan.json"
 
 
 def artifacts(client, directory):

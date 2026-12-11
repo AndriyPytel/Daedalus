@@ -10,7 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from core import scan
-from service import db, scans_api, worker
+from service import db, scan_format
 from service.app import app
 from service.blobs_api import ROOT_VARIABLE
 from test_service_postgres import _admin_url, conn, database_url, repo  # noqa: F401
@@ -45,6 +45,5 @@ def test_a_scan_of_another_version_is_refused_and_creates_no_session(api, body):
     assert api.get("/v1/sessions").json()["data"] == []
 
 
-def test_the_gateway_and_the_worker_agree_with_the_importer_on_versions_and_the_file_name():
-    assert scans_api.VERSIONS == scan.VERSIONS
-    assert scans_api.SCAN_NAME == worker.SCAN_NAME
+def test_the_importer_reads_the_versions_the_gateway_lets_through():
+    assert scan_format.VERSIONS == scan.VERSIONS

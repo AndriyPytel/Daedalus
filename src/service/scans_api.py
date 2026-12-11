@@ -13,10 +13,9 @@ from service.blobs_api import blob_store
 from service.owner import current_owner
 from service.problem import Problem
 from service.preferences import resolve
+from service.scan_format import SCAN_NAME, VERSIONS
 
 router = APIRouter()
-VERSIONS = (2,)
-SCAN_NAME = "scan.json"
 
 
 @router.post("/scans", response_model=api.Run, status_code=202)

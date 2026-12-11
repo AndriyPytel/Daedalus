@@ -7,6 +7,8 @@ import os
 import pytest
 
 from core.arch import arch_type
+from core.agent.domain import BIM
+from core.kernel import Kernel
 from core.llm import ScriptedLLMClient
 
 pytestmark = pytest.mark.freecad
@@ -52,3 +54,38 @@ def test_the_checkpoint_reopens_with_the_same_walls(client, tmp_path):
     reopened = FreeCAD.openDocument(path)
     assert len([o for o in reopened.Objects if arch_type(o) == "Wall"]) == 23
     FreeCAD.closeDocument(reopened.Name)
+
+
+class NoModel:
+    def __getattr__(self, name):
+        raise AssertionError("the importer asked the model: %s" % name)
+
+
+def test_building_the_flat_calls_no_model():
+    from sdk import NO_KERNEL, Client
+
+    made = Client(kernel=NO_KERNEL, llm=NoModel())
+    with open(PATH) as handle:
+        made.import_scan(json.load(handle))
+    assert of(made, "Wall")
+    made.close()
+
+
+def test_the_bim_agent_edits_the_saved_checkpoint_of_the_scan(tmp_path):
+    import sdk
+
+    made = sdk.Client(kernel=sdk.NO_KERNEL, llm=NoModel())
+    with open(PATH) as handle:
+        made.import_scan(json.load(handle))
+    saved = made.save(str(tmp_path / "scanned.FCStd"))
+    made.close()
+    with Kernel(timeout=180) as kernel:
+        llm = ScriptedLLMClient([
+            json.dumps({"code": "import Arch\nw = [o for o in doc.Objects if getattr(o, 'Proxy', None) and o.Proxy.Type == 'Wall'][0]\nw.Width = 200\nslab = Arch.makeStructure(length=4000, width=3000, height=200)\nslab.IfcType = 'Slab'\nslab.Placement.Base = App.Vector(0, 0, -200)\nlevel = doc.getObjectsByLabel('Level')[0]\nlevel.addObject(slab)\ndoc.recompute()\ndoc.recompute()"}),
+            json.dumps({"finish": "thickened one wall"})])
+        editor = sdk.Client(document=saved, kernel=kernel, llm=llm)
+        result = editor.agent("Make the first wall 200 mm thick.", domain=BIM, base=True)
+        widths = {o.Width.Value for o in editor.document.Objects if arch_type(o) == "Wall"}
+        editor.close()
+    assert result.ok, result.reason
+    assert widths == {100.0, 200.0}
