@@ -11,7 +11,7 @@ FACTS = HOLDS | {"equipment": [ITEM], "ifc": HOLDS["ifc"] | {"IfcFurnishingEleme
 
 
 def test_equipment_with_an_allowed_source_on_a_level_is_refused_nothing():
-    for source in ("parametric", "generated on request", LIBRARY):
+    for source in ("parametric", "generated on request", "scanned", LIBRARY):
         assert refusals(FACTS | {"equipment": [ITEM | {"source": source}]}, ENTRIES) == []
 
 

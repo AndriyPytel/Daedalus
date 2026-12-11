@@ -179,6 +179,7 @@ def test_the_existing_group_holds_one_equipment_box_per_scanned_object_in_its_pl
     boxes = group.Group
     assert [arch_type(b) for b in boxes] == ["Equipment"] * len(flat["objects"])
     assert [b.Label.rstrip("0123456789") for b in boxes] == [o["category"] for o in flat["objects"]]
+    assert {b.Source for b in boxes} == {"scanned"}
     for box, item in zip(boxes, flat["objects"]):
         assert box.Shape.Volume == pytest.approx(item["length"] * item["width"] * item["height"], rel=1e-6)
         assert box.Shape.BoundBox.ZMin == pytest.approx(item["z"], abs=1e-6)

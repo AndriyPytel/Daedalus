@@ -492,7 +492,7 @@ def _existing(document, flat):
         obj = Arch.makeEquipment(base, name=item["category"])
         obj.IfcType = "Furniture"
         obj.addProperty("App::PropertyString", "Source", "Provenance")
-        obj.Source = furniture.PARAMETRIC
+        obj.Source = furniture.SCANNED
         obj.Placement = FreeCAD.Placement(FreeCAD.Vector(item["x"], item["y"], item["z"]), FreeCAD.Rotation(FreeCAD.Vector(0, 0, 1), item["angle"]))
         group.addObject(obj)
     return group

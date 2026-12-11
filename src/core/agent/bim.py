@@ -288,8 +288,8 @@ def refusals(facts, index=library_index, unchanged=None):
     entries = index() if facts["equipment"] else ()
     for item in facts["equipment"]:
         if not furniture.sourced(item["source"], entries):
-            found.append("Equipment %s has Source %r, which is no file of the whitelisted library, \"%s\" or \"%s\"."
-                         % (item["label"], item["source"], furniture.PARAMETRIC, furniture.GENERATED))
+            found.append("Equipment %s has Source %r, which is no file of the whitelisted library, \"%s\", \"%s\" or \"%s\"."
+                         % (item["label"], item["source"], furniture.PARAMETRIC, furniture.GENERATED, furniture.SCANNED))
         if not item["level"]:
             found.append("Equipment %s is not under a Level. Add it to a Level's Group." % item["label"])
     ifc = facts["ifc"]
