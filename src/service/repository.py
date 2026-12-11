@@ -184,6 +184,15 @@ class Repository:
     def get_blob(self, owner_id, blob_id):
         return self._one("SELECT * FROM blobs WHERE owner_id = %s AND id = %s", (owner_id, blob_id))
 
+    def list_scans(self, owner_id, name, prompt):
+        """The completed Runs of *prompt* that carry a blob called *name* and left a checkpoint, newest first, with the key of that blob."""
+        return self._all(
+            "SELECT r.id, r.created_at, s.key FROM runs r "
+            "JOIN blobs s ON s.owner_id = r.owner_id AND s.name = %s AND r.attachments @> to_jsonb(s.id) "
+            "JOIN blobs c ON c.run_id = r.id AND c.kind = 'checkpoint' "
+            "WHERE r.owner_id = %s AND r.prompt = %s AND r.state = 'completed' ORDER BY r.created_at DESC, r.id DESC",
+            (name, owner_id, prompt))
+
     def get_run_blob(self, owner_id, run_id, kind):
         return self._one("SELECT * FROM blobs WHERE owner_id = %s AND run_id = %s AND kind = %s", (owner_id, run_id, kind))
 

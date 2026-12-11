@@ -51,3 +51,13 @@ def test_a_scan_json_attached_to_a_run_goes_to_the_worker_as_any_attachment(api,
     with db.connect(database_url) as conn:
         kinds = [row[0] for row in conn.execute("SELECT type FROM events WHERE run_id = %s", (run["id"],))]
     assert "received" in kinds and "scanned" not in kinds
+
+
+def test_the_list_shows_a_completed_scan_with_its_date_and_room_names_and_nothing_else(api):
+    blob = api.post("/v1/blobs", params={"name": "scan.json"}, content=open(PATH, "rb").read()).json()
+    final(api, api.post("/v1/runs", json={"prompt": "attachments", "attachments": [blob["id"]]}).json()["id"])
+    run = final(api, api.post("/v1/scans", content=open(PATH, "rb").read()).json()["id"])
+    listed = api.get("/v1/scans").json()["data"]
+    assert [scan["id"] for scan in listed] == [run["id"]]
+    assert listed[0]["created_at"] == run["created_at"]
+    assert listed[0]["rooms"] == ["bedroom", "livingRoom", "kitchen", "bathroom"]

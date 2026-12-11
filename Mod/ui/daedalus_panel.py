@@ -811,7 +811,39 @@ Session's id.
         self.history_btn.clicked.connect(self.toggle_history)
         layout.addWidget(self.history_btn)
 
+        self.scans_btn = QtWidgets.QPushButton()
+        self.scans_btn.setObjectName("IconButton")
+        self.scans_btn.setFixedSize(CONTROL, CONTROL)
+        self.scans_btn.setToolTip("Scans")
+        self.scans_btn.setIcon(UIHelpers.get_icon("file_text", size=ICON, on=self.scans_btn))
+        self.scans_btn.clicked.connect(self.show_scans)
+        layout.addWidget(self.scans_btn)
+
         return bar
+
+    def show_scans(self):
+        """A menu of the scans on the Daedalus server, each by its date and rooms; a click opens that scan as a Document."""
+        import sdk
+
+        menu = QtWidgets.QMenu(self)
+        try:
+            for scan in sdk.list_scans():
+                date = scan["created_at"][:16].replace("T", " ")
+                menu.addAction("%s  %s" % (date, ", ".join(scan["rooms"]))).triggered.connect(
+                    lambda checked=False, scan_id=scan["id"]: self.open_scan(scan_id))
+            if menu.isEmpty():
+                menu.addAction("No scans yet").setEnabled(False)
+        except Exception as error:
+            menu.addAction(str(error)).setEnabled(False)
+        menu.exec_(self.scans_btn.mapToGlobal(QtCore.QPoint(0, self.scans_btn.height())))
+
+    def open_scan(self, scan_id):
+        import sdk
+
+        try:
+            sdk.open_scan(scan_id)
+        except Exception as error:
+            QtWidgets.QMessageBox.warning(self, "Scans", str(error))
 
     def _build_input_card(self) -> QtWidgets.QFrame:
         card = QtWidgets.QFrame()

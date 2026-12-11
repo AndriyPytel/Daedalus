@@ -117,6 +117,34 @@ def set_base_url_for_provider(provider, url):
     _settings.instance().set_base_url_for_provider(provider, url)
 
 
+def _server():
+    from core.daedalus_server import PROVIDER
+
+    address = _settings.instance().get_base_url_for_provider(PROVIDER)
+    if not address:
+        raise ValueError("Add a provider named %s on the Providers page, with the server's address and token." % PROVIDER)
+    return address, _settings.instance().get_api_key_for_provider(PROVIDER)
+
+
+def list_scans():
+    """``[{id, created_at, rooms}]`` of the scans on the Daedalus server, newest first."""
+    from core import daedalus_server
+
+    return daedalus_server.scans(*_server())
+
+
+def open_scan(scan_id):
+    """Download scan *scan_id* into the user's data directory and open it as the active Document."""
+    import FreeCAD
+    from core import daedalus_server
+
+    directory = os.path.join(FreeCAD.getUserAppDataDir(), "Daedalus", "scans")
+    os.makedirs(directory, exist_ok=True)
+    path = os.path.join(directory, scan_id + ".FCStd")
+    daedalus_server.download(*_server(), scan_id, path)
+    return FreeCAD.openDocument(path)
+
+
 def get_domain():
     return _settings.instance().get_domain()
 
