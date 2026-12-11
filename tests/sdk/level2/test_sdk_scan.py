@@ -1,6 +1,7 @@
 """
 Level 2 -- `Client.import_scan` turns each scan of flat Tykha into a joined floor plan whose every number is a cell of the Spreadsheet `Dimensions`, with no model asked.
 """
+import itertools
 import json
 import math
 import os
@@ -106,7 +107,7 @@ def test_every_room_is_a_flat_space_named_by_its_section(imported):
     client, flat = imported
     spaces = of(client, "Space")
     assert all(s.Shape.BoundBox.ZLength <= scan.SPACE_THICKNESS and s.Area.Value == pytest.approx(s.Shape.Volume / scan.SPACE_THICKNESS) for s in spaces)
-    assert {part for s in spaces for part in s.Label.rstrip("0123456789").split(" + ")} <= {s["label"] for s in flat["sections"]} | {"Room"}
+    assert {part for s in spaces for part in s.Label.rstrip("0123456789").split(" + ")} <= {s["label"] for s in flat["sections"]}
 
 
 @pytest.mark.parametrize("name", SAMPLES[1:])
@@ -117,8 +118,7 @@ def test_the_one_pass_flat_has_one_space_per_section(name):
     made.import_scan(load(name))
     labels = sorted(s.Label for s in of(made, "Space"))
     made.close()
-    assert [l for l in labels if l != "Room"] == ["bathroom", "bedroom", "kitchen", "livingRoom"]
-    assert labels.count("Room") == (name == SAMPLES[2])
+    assert labels == ["bathroom", "bedroom", "kitchen", "livingRoom"]
 
 
 def test_a_wall_off_the_axes_is_built_at_its_own_angle(imported):
@@ -142,6 +142,27 @@ def test_the_spaces_follow_the_walls_when_a_length_cell_is_edited(imported):
         assert s.Area.Value == pytest.approx(s.Shape.Volume / scan.SPACE_THICKNESS)
 
 
+def test_no_two_walls_share_volume(imported):
+    client, _ = imported
+    for a, b in itertools.combinations(of(client, "Wall"), 2):
+        assert a.Shape.common(b.Shape).Volume < 1.0, (a.Label, b.Label)
+
+
+def test_a_space_is_clear_of_the_walls_and_of_every_other_space(imported):
+    client, _ = imported
+    spaces, walls = of(client, "Space"), of(client, "Wall")
+    for space in spaces:
+        for other in walls + [o for o in spaces if o is not space]:
+            assert space.Shape.common(other.Shape).Area < 1.0, (space.Label, other.Label)
+
+
+def test_a_closed_region_that_no_section_falls_in_gets_no_space(imported):
+    client, flat = imported
+    regions = scan._regions(of(client, "Wall"))
+    assert len(of(client, "Space")) == len([r for r in regions if any(r.isInside(FreeCAD.Vector(s["point"][0], s["point"][1], 0), 1e-6, True) for s in flat["sections"])])
+    assert len(regions) >= len(of(client, "Space"))
+
+
 def test_the_tree_shows_only_the_building_parts_and_the_sheet(imported):
     client, _ = imported
     shown = {arch_type(o) or o.TypeId for o in client.document.Objects if o.Visibility}
@@ -158,6 +179,7 @@ def test_the_checkpoint_reopens_with_the_same_walls_and_sheet(imported, tmp_path
     reopened = FreeCAD.openDocument(path)
     assert len([o for o in reopened.Objects if arch_type(o) == "Wall"]) == len(flat["walls"])
     assert reopened.Dimensions.TypeId == "Spreadsheet::Sheet"
+    assert {arch_type(o) or o.TypeId for o in reopened.Objects if o.Visibility} <= {"Site", "BuildingPart", "Wall", "Window", "Space", "Spreadsheet::Sheet"}
     FreeCAD.closeDocument(reopened.Name)
 
 

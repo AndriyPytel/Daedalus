@@ -14,8 +14,10 @@ FACE_GAP = 0.5
 JOIN = 300.0
 CLUSTER = 100.0
 ANGLE_TOL = 5.0
+STUB = 1000.0
 MIN_ROOM_AREA = 5e5
 SPACE_THICKNESS = 1.0
+FOOTPRINT_MARGIN = 2.0
 OPENINGS = (("doors", "door"), ("windows", "window"), ("passages", "opening"))
 PRESETS = {"doors": "Simple door", "windows": "Open 1-pane", "passages": "Opening only"}
 IFC_TYPES = {"doors": "Door", "windows": "Window", "passages": "Opening Element"}
@@ -221,8 +223,9 @@ def plan(scan):
             for j, other in enumerate(walls):
                 if other["axis"] != other_axis:
                     continue
-                gap = abs(nodes[other["cross_node"]] - at)
-                if gap <= JOIN and other["lo"] - JOIN <= wall["cross"] <= other["hi"] + JOIN and (best is None or gap < best[0]):
+                at_other = nodes[other["cross_node"]]
+                gap = abs(at_other - at)
+                if (gap <= JOIN or gap <= STUB and wall["lo"] < at_other < wall["hi"] and other["lo"] + JOIN < wall["cross"] < other["hi"] - JOIN) and other["lo"] - JOIN <= wall["cross"] <= other["hi"] + JOIN and (best is None or gap < best[0]):
                     best = (gap, j)
             picks.append(best)
         if picks[0] and picks[1] and walls[picks[0][1]]["cross_node"] == walls[picks[1][1]]["cross_node"]:
@@ -240,6 +243,10 @@ def plan(scan):
                 corner = min(abs(other["lo"] - wall["cross"]), abs(other["hi"] - wall["cross"])) <= JOIN
                 ends.append((best[1], bool(corner)))
         wall["ends"] = ends
+    corners = [[end and end[1] for end in wall["ends"]] for wall in walls]
+    for index, wall in enumerate(walls):
+        wall["ends"] = [end and (end[0], wall["axis"] == "h" and (end[1] or any(other and other[0] == index and corners[end[0]][k] for k, other in enumerate(walls[end[0]]["ends"]))))
+                        for end in wall["ends"]]
     for wall in walls:
         wall["a"], wall["b"], wall["cross"] = wall.pop("a_node"), wall.pop("b_node"), wall.pop("cross_node")
 
@@ -264,6 +271,12 @@ def plan(scan):
     value = {name: v for name, v, _ in grid}
     for wall in walls:
         wall["length"] = value[wall["b"]] - value[wall["a"]]
+    for wall in walls:
+        wall["from"], wall["to"] = value[wall["a"]] - _extension(walls, wall, 0), value[wall["b"]] + _extension(walls, wall, 1)
+    placed = [_rect(wall, value) for wall in walls]
+    for index, wall in enumerate(free):
+        free[index] = _clear_of(wall, placed)
+        placed.append(_rect(free[index], value))
     walls = walls + free
 
     found = {"doors": [], "windows": [], "openings": []}
@@ -327,20 +340,63 @@ def _sheet(document, flat):
     return sheet
 
 
-def _reach(flat, wall, end):
+def _extension(walls, wall, end):
+    """How far *wall* reaches past its gridline at *end*: half the thickness of the wall it meets outward at an L-corner it carries, back by as much where it butts against that wall."""
     joined = wall["ends"][end]
-    return flat["walls"][joined[0]]["thickness"] / 2 if joined and joined[1] else 0.0
+    if joined is None:
+        return 0.0
+    return walls[joined[0]]["thickness"] / 2 * (1 if joined[1] else -1)
+
+
+def _rect(wall, value):
+    """The footprint of *wall* as (centre, unit along, half length, half thickness)."""
+    if wall["axis"] == "t":
+        unit = numpy.array([math.cos(math.radians(wall["angle"])), math.sin(math.radians(wall["angle"]))])
+        return numpy.array([wall["x"], wall["y"]]) + unit * wall["length"] / 2, unit, wall["length"] / 2, wall["thickness"] / 2
+    middle, cross = (wall["from"] + wall["to"]) / 2, value[wall["cross"]]
+    unit = numpy.array([1.0, 0.0]) if wall["axis"] == "h" else numpy.array([0.0, 1.0])
+    return (numpy.array([middle, cross]) if wall["axis"] == "h" else numpy.array([cross, middle])), unit, (wall["to"] - wall["from"]) / 2, wall["thickness"] / 2
+
+
+def _overlap(a, b):
+    for unit in (a[1], numpy.array([-a[1][1], a[1][0]]), b[1], numpy.array([-b[1][1], b[1][0]])):
+        reach = lambda r: abs(unit @ r[1]) * r[2] + abs(unit @ numpy.array([-r[1][1], r[1][0]])) * r[3]
+        if abs((b[0] - a[0]) @ unit) >= reach(a) + reach(b) - 1e-6:
+            return False
+    return True
+
+
+def _distance(point, rect):
+    offset = point - rect[0]
+    return math.hypot(max(abs(offset @ rect[1]) - rect[2], 0), max(abs(offset @ numpy.array([-rect[1][1], rect[1][0]])) - rect[3], 0))
+
+
+def _clear_of(wall, placed):
+    """*wall* cut back, from the end nearer to each footprint in *placed* it overlaps, until no two walls share volume."""
+    angle = math.radians(wall["angle"])
+    unit = numpy.array([math.cos(angle), math.sin(angle)])
+    start, length = numpy.array([wall["x"], wall["y"]]), wall["length"]
+    while length > 50:
+        cut = {**wall, "x": float(round(start[0])), "y": float(round(start[1])), "length": float(round(length))}
+        rect = _rect(cut, None)
+        hit = next((other for other in placed if _overlap(rect, other)), None)
+        if hit is None:
+            return cut
+        if _distance(start, hit) <= _distance(start + unit * length, hit):
+            start = start + unit
+        length -= 1
+    return wall
 
 
 def _regions(walls):
-    """The closed regions of the floor that the footprints of the Arch *walls* leave free, as faces at z = 0, the open outside left out."""
+    """The closed regions of the floor that the footprints of the Arch *walls*, each `FOOTPRINT_MARGIN` wider than the wall so that walls which only touch still close a region, leave free, as faces at z = 0, the open outside left out."""
     import FreeCAD
     import Part
 
     vector = FreeCAD.Vector
     footprints = []
     for wall in walls:
-        half = (wall.Length.Value / 2, wall.Width.Value / 2)
+        half = (wall.Length.Value / 2 + FOOTPRINT_MARGIN, wall.Width.Value / 2 + FOOTPRINT_MARGIN)
         corners = [wall.Placement.Rotation.multVec(vector(x * half[0], y * half[1], 0)) + wall.Placement.Base for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         points = [vector(c.x, c.y, 0) for c in corners]
         footprints.append(Part.Face(Part.makePolygon(points + points[:1])))
@@ -375,21 +431,17 @@ def _rooms(document, flat, walls):
     spaces = []
     for face in _regions(walls):
         inside = [s for s in flat["sections"] if face.isInside(vector(s["point"][0], s["point"][1], 0), 1e-6, True)]
-        vertices, triangles = face.tessellate(1.0)
-        largest = max(triangles, key=lambda t: _triangle_area([vertices[i] for i in t]))
+        if not inside:
+            continue
         floor = document.addObject("Part::FeaturePython", "RoomFloor")
         RoomFloor(floor)
         floor.Walls = walls
-        floor.Seed = vector(inside[0]["point"][0], inside[0]["point"][1], 0) if inside else sum((vertices[i] for i in largest), vector(0, 0, 0)) * (1 / 3)
+        floor.Seed = vector(inside[0]["point"][0], inside[0]["point"][1], 0)
         space = Arch.makeSpace(floor)
-        space.Label = " + ".join(s["label"] for s in inside) or "Room"
+        space.Label = " + ".join(s["label"] for s in inside)
         floor.Visibility = False
         spaces.append(space)
     return spaces
-
-
-def _triangle_area(points):
-    return (points[1] - points[0]).cross(points[2] - points[0]).Length
 
 
 def build(document, flat):
@@ -405,7 +457,7 @@ def build(document, flat):
 
     def reach(wall, end):
         joined = wall["ends"][end]
-        return "%s / 2" % sheet("wall_%d_thickness" % (joined[0] + 1)) if joined and joined[1] else "0"
+        return "(%s%s / 2)" % ("" if joined[1] else "-", sheet("wall_%d_thickness" % (joined[0] + 1))) if joined else "0"
 
     walls = []
     for number, wall in enumerate(flat["walls"], 1):

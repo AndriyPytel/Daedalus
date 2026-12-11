@@ -29,7 +29,8 @@ def test_every_door_and_window_is_kept_with_its_size_and_place_along_its_wall(sa
     assert [len(flat["doors"]), len(flat["windows"]), len(flat["passages"])] == [len(scanned["doors"]), len(scanned["windows"]), len(scanned["openings"])]
     for item in flat["doors"] + flat["windows"] + flat["passages"]:
         wall = flat["walls"][item["wall"]]
-        assert 0 <= item["position"] and item["position"] + item["width"] <= wall["length"] + 1
+        slack = max(w["thickness"] for w in flat["walls"]) / 2
+        assert -slack <= item["position"] and item["position"] + item["width"] <= wall["length"] + slack
 
 
 def test_pieces_of_one_physical_wall_come_in_as_one_wall(sample):
