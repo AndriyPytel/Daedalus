@@ -11,7 +11,7 @@ ARCH_MODULE = re.compile(r"Arch[A-Z]\w*")
 def arch_type(obj):
     """The Arch type name of *obj* (`Wall`, `Window`, `BuildingPart`...), or `None` where it is no Arch object."""
     proxy = getattr(obj, "Proxy", None)
-    return getattr(proxy, "Type", None) if ARCH_MODULE.fullmatch(type(proxy).__module__) else None
+    return getattr(proxy, "Type", None) if any(ARCH_MODULE.fullmatch(c.__module__) for c in type(proxy).__mro__) else None
 
 
 TARGET = re.compile(r"\b(?i:remove|delete|replace)\b(?:(?!\.\s).)*?(?<![\w])([A-Z][a-z]*(?:_\w*\w|\d+))")

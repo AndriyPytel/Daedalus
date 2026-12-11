@@ -1,8 +1,9 @@
 """
 A RoomPlan scan (an encoded `CapturedStructure`, version 2, metres, y up) becomes a one-storey flat of Arch objects with no model involved, every dimension of which lives in the Spreadsheet `Dimensions`.
 `plan` reads the JSON into millimetres in FreeCAD's frame, turns the flat so its longest wall runs along X, merges the faces of one wall (less than `FACE_GAP` apart, `CLUSTER` of one line) and joins wall ends within `JOIN` of the wall they meet; a wall off the axes by more than `ANGLE_TOL` degrees stays a free wall with its own start, angle and length cells, joined to nothing.
-A wall's length is a constant cell on a spanning tree of the plan and a difference of gridline cells elsewhere, so editing a constant cell moves the walls joined to it and keeps every corner closed; each Space is a `RoomFloor` that recuts its outline from the wall footprints on every recompute, `SPACE_THICKNESS` thick so that IFC still exports it.
+A wall's length is a constant cell on a spanning tree of the plan and a difference of gridline cells elsewhere, so editing a constant cell moves the walls joined to it and keeps every corner closed; each Space is its own floor and recuts its outline from the wall footprints on every recompute, `SPACE_THICKNESS` thick so that IFC still exports it.
 """
+import functools
 import math
 
 import numpy
@@ -407,20 +408,33 @@ def _regions(walls):
     return [face for face in outside.cut(footprints[0].fuse(footprints[1:])).Faces if face.BoundBox.XMin > x0 + 1 and face.Area >= MIN_ROOM_AREA]
 
 
-class RoomFloor:
-    """The free region of the floor holding `Seed`, among those the footprints of `Walls` enclose, recut on every recompute so that a Space based on it follows its walls."""
+@functools.cache
+def _room_space_class():
+    import ArchSpace
 
-    def __init__(self, obj):
-        obj.Proxy = self
-        obj.addProperty("App::PropertyLinkList", "Walls")
-        obj.addProperty("App::PropertyVector", "Seed")
+    class RoomSpace(ArchSpace._Space):
+        """A Space that is its own floor: the free region of the plan holding `Seed`, among those the footprints of `Walls` enclose, recut on every recompute so that it follows its walls."""
 
-    def execute(self, obj):
-        import FreeCAD
+        def __init__(self, obj):
+            super().__init__(obj)
+            obj.addProperty("App::PropertyLinkList", "Walls")
+            obj.addProperty("App::PropertyVector", "Seed")
 
-        seed = FreeCAD.Vector(obj.Seed.x, obj.Seed.y, 0)
-        face = next(f for f in _regions(obj.Walls) if f.isInside(seed, 1e-6, True))
-        obj.Shape = face.extrude(FreeCAD.Vector(0, 0, SPACE_THICKNESS))
+        def getShape(self, obj):
+            import FreeCAD
+
+            seed = FreeCAD.Vector(obj.Seed.x, obj.Seed.y, 0)
+            face = next(f for f in _regions(obj.Walls) if f.isInside(seed, 1e-6, True))
+            self.applyShape(obj, face.extrude(FreeCAD.Vector(0, 0, SPACE_THICKNESS)), obj.Placement)
+            obj.Area = obj.HorizontalArea = face.Area
+
+    return RoomSpace
+
+
+def __getattr__(name):
+    if name == "RoomSpace":
+        return _room_space_class()
+    raise AttributeError(name)
 
 
 def _rooms(document, flat, walls):
@@ -433,13 +447,11 @@ def _rooms(document, flat, walls):
         inside = [s for s in flat["sections"] if face.isInside(vector(s["point"][0], s["point"][1], 0), 1e-6, True)]
         if not inside:
             continue
-        floor = document.addObject("Part::FeaturePython", "RoomFloor")
-        RoomFloor(floor)
-        floor.Walls = walls
-        floor.Seed = vector(inside[0]["point"][0], inside[0]["point"][1], 0)
-        space = Arch.makeSpace(floor)
+        space = Arch.makeSpace()
+        space.Proxy = _room_space_class()(space)
         space.Label = " + ".join(s["label"] for s in inside)
-        floor.Visibility = False
+        space.Walls = walls
+        space.Seed = vector(inside[0]["point"][0], inside[0]["point"][1], 0)
         spaces.append(space)
     return spaces
 
