@@ -1,23 +1,6 @@
 # Daedalus
 
-## Agent skills
-
-### Issue tracker
-
-Issues live in YouTrack, project `DAE`, via the `yt` CLI — not GitHub Issues. Project config: `myga.yml`.
-
-### Triage labels
-
-Default vocabulary as YouTrack tags — `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
-
-### Domain docs
-
-In the YouTrack knowledge base, not in the repo — `DAE-A-3` Project Overview, `DAE-A-1` Glossary, `DAE-A-5` Architecture Decisions (ADR-0001 … ADR-0011).
-
-## YouTrack
-
-Work for this repo lives in YouTrack, not GitHub Issues. Project config: `myga.yml`.
-The `myga-*` skills drive it.
+## Version
 
 `package.xml`'s `<version>` is the version of truth; `Init.py` parses it back, never a literal
 of its own. The version is `1.<minor>.<patch>` and moves only when the user says so: a release
