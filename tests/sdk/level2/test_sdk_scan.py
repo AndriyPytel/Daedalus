@@ -1,11 +1,12 @@
 """
-Level 2 -- `Client.import_scan` turns the scan of flat Tykha into a Document the Arch workbench reads, with no model asked.
+Level 2 -- `Client.import_scan` turns each scan of flat Tykha into a joined floor plan whose every number is a cell of the Spreadsheet `Dimensions`, with no model asked.
 """
 import json
 import os
 
 import pytest
 
+from core import scan
 from core.arch import arch_type
 from core.agent.domain import BIM
 from core.kernel import Kernel
@@ -13,48 +14,8 @@ from core.llm import ScriptedLLMClient
 
 pytestmark = pytest.mark.freecad
 
-PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scans", "tykha-2026-12-11.json")
-
-
-@pytest.fixture(scope="module")
-def client():
-    from sdk import NO_KERNEL, Client
-
-    made = Client(kernel=NO_KERNEL, llm=ScriptedLLMClient([]))
-    with open(PATH) as handle:
-        made.import_scan(json.load(handle))
-    yield made
-    made.close()
-
-
-def of(client, kind):
-    return [obj for obj in client.document.Objects if arch_type(obj) == kind]
-
-
-def test_the_document_holds_walls_of_100_mm_doors_windows_and_a_space_per_room(client):
-    walls = of(client, "Wall")
-    assert len(walls) == 23 and {wall.Width.Value for wall in walls} == {100.0}
-    assert len(of(client, "Window")) == 15
-    assert len([obj for obj in of(client, "Window") if obj.IfcType == "Opening Element"]) == 2
-    assert sorted(space.Label.rstrip("0123456789") for space in of(client, "Space")) == sorted(
-        ["bedroom", "livingRoom + kitchen", "bathroom", "bathroom", "livingRoom"])
-
-
-def test_every_door_and_window_cuts_the_wall_that_hosts_it(client):
-    hosted = [obj for obj in of(client, "Window") if obj.Hosts]
-    assert len(hosted) == 15
-    assert all(obj.Shape.isValid() for obj in of(client, "Wall"))
-    assert any(obj.Shape.Volume < obj.Base.Shape.Length * obj.Height.Value * obj.Width.Value - 1 for obj in of(client, "Wall"))
-
-
-def test_the_checkpoint_reopens_with_the_same_walls(client, tmp_path):
-    import FreeCAD
-
-    path = str(tmp_path / "flat.FCStd")
-    client.document.saveCopy(path)
-    reopened = FreeCAD.openDocument(path)
-    assert len([o for o in reopened.Objects if arch_type(o) == "Wall"]) == 23
-    FreeCAD.closeDocument(reopened.Name)
+DIRECTORY = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scans")
+SAMPLES = ["tykha-2026-12-11", "tykha-2026-12-11-one-pass"]
 
 
 class NoModel:
@@ -62,31 +23,128 @@ class NoModel:
         raise AssertionError("the importer asked the model: %s" % name)
 
 
-def test_building_the_flat_calls_no_model():
+def load(name):
+    with open(os.path.join(DIRECTORY, name + ".json")) as handle:
+        return json.load(handle)
+
+
+@pytest.fixture(scope="module", params=SAMPLES)
+def imported(request):
+    from sdk import NO_KERNEL, Client
+
+    scanned = load(request.param)
+    made = Client(kernel=NO_KERNEL, llm=NoModel())
+    made.import_scan(scanned)
+    yield made, scan.plan(scanned)
+    made.close()
+
+
+def of(client, kind):
+    return [obj for obj in client.document.Objects if arch_type(obj) == kind]
+
+
+def cell(client, alias):
+    return client.document.Dimensions.getCellFromAlias(alias)
+
+
+def value(client, alias):
+    return client.document.Dimensions.get(cell(client, alias))
+
+
+def edit(client, alias, new):
+    client.document.Dimensions.set(cell(client, alias), str(new))
+    client.document.recompute()
+    client.document.recompute()
+
+
+def joined_pairs(flat):
+    return {tuple(sorted((i, end[0]))) for i, wall in enumerate(flat["walls"]) for end in wall["ends"] if end}
+
+
+def test_the_dimensions_sheet_holds_a_row_per_wall_door_window_and_opening(imported):
+    client, flat = imported
+    for number, wall in enumerate(flat["walls"], 1):
+        assert value(client, "wall_%d_thickness" % number) == wall["thickness"]
+        assert cell(client, "wall_%d_length" % number)
+    for kind, label in scan.OPENINGS:
+        for number, item in enumerate(flat[kind], 1):
+            for field in ("width", "height", "sill", "position"):
+                assert value(client, "%s_%d_%s" % (label, number, field)) == item[field]
+
+
+def test_a_longer_wall_moves_the_walls_joined_to_it_and_the_corners_stay_closed(imported):
+    client, flat = imported
+    number = max((n for n, w in enumerate(flat["walls"], 1) if not w["driven"]), key=lambda n: flat["walls"][n - 1]["length"])
+    walls = of(client, "Wall")
+    before = walls[number - 1].Length.Value
+    touching = {pair for pair in joined_pairs(flat) if walls[pair[0]].Shape.distToShape(walls[pair[1]].Shape)[0] < 1e-3}
+    edit(client, "wall_%d_length" % number, flat["walls"][number - 1]["length"] + 300)
+    assert walls[number - 1].Length.Value == pytest.approx(before + 300)
+    assert len(touching) > len(joined_pairs(flat)) / 2
+    for i, j in touching:
+        assert walls[i].Shape.isValid() and walls[i].Shape.distToShape(walls[j].Shape)[0] < 1e-3, (i, j)
+
+
+def test_a_wider_window_widens_the_window_and_the_hole_in_its_wall(imported):
+    client, flat = imported
+    item = flat["windows"][0]
+    wall = of(client, "Wall")[item["wall"]]
+    window = [o for o in of(client, "Window") if o.Label == "Window 1"][0]
+    before = wall.Shape.Volume
+    edit(client, "window_1_width", item["width"] + 200)
+    assert window.Width.Value == item["width"] + 200
+    assert before - wall.Shape.Volume == pytest.approx(200 * item["height"] * flat["walls"][item["wall"]]["thickness"], rel=1e-3)
+
+
+def test_every_room_is_a_flat_space_named_by_its_section(imported):
+    client, flat = imported
+    spaces = of(client, "Space")
+    assert all(s.Shape.BoundBox.ZLength <= scan.SPACE_THICKNESS and s.Area.Value == pytest.approx(s.Shape.Volume / scan.SPACE_THICKNESS) for s in spaces)
+    assert {part for s in spaces for part in s.Label.rstrip("0123456789").split(" + ")} <= {s["label"] for s in flat["sections"]}
+
+
+def test_the_one_pass_flat_has_one_space_per_section():
     from sdk import NO_KERNEL, Client
 
     made = Client(kernel=NO_KERNEL, llm=NoModel())
-    with open(PATH) as handle:
-        made.import_scan(json.load(handle))
-    assert of(made, "Wall")
+    made.import_scan(load(SAMPLES[1]))
+    assert sorted(s.Label for s in of(made, "Space")) == ["bathroom", "bedroom", "kitchen", "livingRoom"]
     made.close()
+
+
+def test_the_tree_shows_only_the_building_parts_and_the_sheet(imported):
+    client, _ = imported
+    shown = {arch_type(o) or o.TypeId for o in client.document.Objects if o.Visibility}
+    assert shown <= {"Site", "BuildingPart", "Wall", "Window", "Space", "Spreadsheet::Sheet"}
+    assert not [o for o in client.document.Objects if o.TypeId == "Sketcher::SketchObject" and o.Visibility]
+
+
+def test_the_checkpoint_reopens_with_the_same_walls_and_sheet(imported, tmp_path):
+    import FreeCAD
+
+    client, flat = imported
+    path = str(tmp_path / "scanned.FCStd")
+    client.document.saveCopy(path)
+    reopened = FreeCAD.openDocument(path)
+    assert len([o for o in reopened.Objects if arch_type(o) == "Wall"]) == len(flat["walls"])
+    assert reopened.Dimensions.TypeId == "Spreadsheet::Sheet"
+    FreeCAD.closeDocument(reopened.Name)
 
 
 def test_the_bim_agent_edits_the_saved_checkpoint_of_the_scan(tmp_path):
     import sdk
 
     made = sdk.Client(kernel=sdk.NO_KERNEL, llm=NoModel())
-    with open(PATH) as handle:
-        made.import_scan(json.load(handle))
+    made.import_scan(load(SAMPLES[0]))
     saved = made.save(str(tmp_path / "scanned.FCStd"))
     made.close()
     with Kernel(timeout=180) as kernel:
         llm = ScriptedLLMClient([
-            json.dumps({"code": "import Arch\nw = [o for o in doc.Objects if getattr(o, 'Proxy', None) and o.Proxy.Type == 'Wall'][0]\nw.Width = 200\nslab = Arch.makeStructure(length=4000, width=3000, height=200)\nslab.IfcType = 'Slab'\nslab.Placement.Base = App.Vector(0, 0, -200)\nlevel = doc.getObjectsByLabel('Level')[0]\nlevel.addObject(slab)\ndoc.recompute()\ndoc.recompute()"}),
+            json.dumps({"code": "import Arch\nsheet = doc.Dimensions\nsheet.set(sheet.getCellFromAlias('wall_1_thickness'), '200')\nslab = Arch.makeStructure(length=4000, width=3000, height=200)\nslab.IfcType = 'Slab'\nslab.Placement.Base = App.Vector(0, 0, -200)\nlevel = doc.getObjectsByLabel('Level')[0]\nlevel.addObject(slab)\ndoc.recompute()\ndoc.recompute()"}),
             json.dumps({"finish": "thickened one wall"})])
         editor = sdk.Client(document=saved, kernel=kernel, llm=llm)
         result = editor.agent("Make the first wall 200 mm thick.", domain=BIM, base=True)
         widths = {o.Width.Value for o in editor.document.Objects if arch_type(o) == "Wall"}
         editor.close()
     assert result.ok, result.reason
-    assert widths == {100.0, 200.0}
+    assert 200.0 in widths

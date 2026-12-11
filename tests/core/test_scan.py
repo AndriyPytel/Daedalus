@@ -1,5 +1,5 @@
 """
-The scan of flat Tykha becomes the plan of a flat: the numbers are the ones the laser table of the accuracy check is held to.
+The scans of flat Tykha become one joined plan of axis-aligned walls whose every number is a Dimensions cell.
 """
 import json
 import os
@@ -8,42 +8,58 @@ import pytest
 
 from core import scan
 
-PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scans", "tykha-2026-12-11.json")
+DIRECTORY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scans")
+SAMPLES = ["tykha-2026-12-11", "tykha-2026-12-11-one-pass"]
 
 
-@pytest.fixture(scope="module")
-def tykha():
-    with open(PATH) as handle:
+def load(name):
+    with open(os.path.join(DIRECTORY, name + ".json")) as handle:
         return json.load(handle)
 
 
-@pytest.fixture(scope="module")
-def flat(tykha):
-    return scan.plan(tykha)
+@pytest.fixture(scope="module", params=SAMPLES)
+def sample(request):
+    scanned = load(request.param)
+    return scanned, scan.plan(scanned)
 
 
-def test_the_flat_has_every_door_and_window_and_one_room_per_scanned_room(flat):
-    assert len(flat["doors"]) == 4
-    assert len(flat["windows"]) == 9
-    assert len(flat["passages"]) == 2
-    assert [room["name"] for room in flat["rooms"]] == ["bedroom", "livingRoom + kitchen", "bathroom", "bathroom", "livingRoom"]
-
-
-def test_faces_of_one_partition_from_two_rooms_become_one_wall(tykha, flat):
-    assert len(tykha["walls"]) == 28
-    assert len(flat["walls"]) == 23
-    assert sorted(len(wall["ids"]) for wall in flat["walls"] if len(wall["ids"]) > 1) == [2, 2, 2, 3]
-
-
-def test_every_opening_belongs_to_a_wall_and_sits_on_its_line(flat):
-    for item in flat["doors"] + flat["windows"]:
+def test_every_door_and_window_is_kept_with_its_size_and_place_along_its_wall(sample):
+    scanned, flat = sample
+    assert [len(flat["doors"]), len(flat["windows"]), len(flat["passages"])] == [len(scanned["doors"]), len(scanned["windows"]), len(scanned["openings"])]
+    for item in flat["doors"] + flat["windows"] + flat["passages"]:
         wall = flat["walls"][item["wall"]]
-        line = wall["b"] - wall["a"]
-        cross = (item["center"] - wall["a"])[0] * line[1] - (item["center"] - wall["a"])[1] * line[0]
-        assert abs(cross) / (line @ line) ** 0.5 < 1e-6
+        assert 0 <= item["position"] and item["position"] + item["width"] <= wall["length"] + 1
+
+
+def test_pieces_of_one_physical_wall_come_in_as_one_wall(sample):
+    scanned, flat = sample
+    assert len(flat["walls"]) == 12
+    assert len(scanned["walls"]) > len(flat["walls"])
+    assert max(len(wall["ids"]) for wall in flat["walls"]) >= 3
+
+
+def test_every_wall_end_beside_another_wall_is_joined_and_all_walls_lie_on_the_axes(sample):
+    _, flat = sample
+    for wall in flat["walls"]:
+        assert wall["axis"] in "hv" and wall["length"] > 0
+        for end, node in zip(wall["ends"], (wall["a"], wall["b"])):
+            for other in flat["walls"]:
+                if other["axis"] != wall["axis"] and other["cross"] == node:
+                    assert end is not None
+
+
+def test_a_wall_is_as_thick_as_the_deepest_door_in_it_else_100_mm(sample):
+    scanned, flat = sample
+    deep = {round(item["dimensions"][2] * 1000.0) for kind in ("doors", "openings") for item in scanned[kind]} - {0}
+    assert {wall["thickness"] for wall in flat["walls"]} == {100.0} | deep
+
+
+def test_the_sections_are_kept_by_name(sample):
+    scanned, flat = sample
+    assert [s["label"] for s in flat["sections"]] == [s["label"] for s in scanned["sections"]]
 
 
 @pytest.mark.parametrize("version", [None, 1, 3])
-def test_a_scan_of_another_version_is_refused_by_name(tykha, version):
+def test_a_scan_of_another_version_is_refused_by_name(version):
     with pytest.raises(scan.UnsupportedScan, match="unsupported scan version"):
-        scan.plan({**tykha, "version": version})
+        scan.plan({**load(SAMPLES[0]), "version": version})
