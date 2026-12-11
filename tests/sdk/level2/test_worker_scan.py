@@ -31,5 +31,9 @@ def test_the_worker_turns_the_scan_into_a_checkpoint_that_reopens(tmp_path):
     path = tmp_path / checkpoint["name"]
     path.write_bytes(base64.b64decode(checkpoint["content"]))
     reopened = FreeCAD.openDocument(str(path))
-    assert len([o for o in reopened.Objects if arch_type(o) == "Wall"]) == 23
+    of = lambda kind: [o for o in reopened.Objects if arch_type(o) == kind]
+    assert len(of("Wall")) == 23 and {wall.Width.Value for wall in of("Wall")} == {100.0}
+    assert len([o for o in of("Window") if o.IfcType == "Door"]) == 4
+    assert len([o for o in of("Window") if o.IfcType == "Window"]) == 9
+    assert len(of("Space")) == 5
     FreeCAD.closeDocument(reopened.Name)
