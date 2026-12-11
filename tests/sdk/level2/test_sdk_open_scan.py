@@ -1,5 +1,5 @@
 """
-Level 2 -- `sdk.open_scan` downloads the FCStd of a scan from the server named by the `Daedalus` provider and opens it as a Document a Client edits like the one the importer built; `sdk.list_scans` hands back what the server lists.
+Level 2 -- `sdk.open_scan` downloads the FCStd of a scan from the server of the Preferences section and opens it as a Document a Client edits like the one the importer built; `sdk.list_scans` hands back what the server lists.
 """
 import json
 import os
@@ -9,7 +9,6 @@ import httpx
 import pytest
 
 from core.arch import arch_type
-from core.daedalus_server import PROVIDER
 
 pytestmark = pytest.mark.freecad
 
@@ -32,17 +31,15 @@ def server(the_settings_never_reach_the_user_s_freecad, tmp_path, monkeypatch):
 
     def get(url, headers, timeout):
         asked.append((url, headers["Authorization"]))
-        body = {"data": LISTED} if url.endswith("/v1/scans") else None
+        body = {"data": LISTED} if url.endswith("/v1/scans") else {"status": "ok"} if url.endswith("/v1/health") else None
         return httpx.Response(200, json=body, content=None if body else fcstd, request=httpx.Request("GET", url))
 
     monkeypatch.setattr(httpx, "get", get)
     monkeypatch.setattr(FreeCAD, "getUserAppDataDir", lambda: str(tmp_path) + "/")
     store = settings.instance()
-    store.set_base_url_for_provider(PROVIDER, "http://gateway:8000/")
-    store.set_api_key_for_provider(PROVIDER, "secret")
+    store.set_server("http://gateway:8000/", "secret")
     yield asked
-    store.set_base_url_for_provider(PROVIDER, "")
-    store.set_api_key_for_provider(PROVIDER, "")
+    store.set_server("", "")
 
 
 def test_the_scans_are_what_the_server_lists(server):
@@ -65,8 +62,16 @@ def test_an_opened_scan_is_a_document_a_client_edits(server):
         FreeCAD.closeDocument(document.Name)
 
 
-def test_without_the_provider_the_panel_is_told_what_to_add(the_settings_never_reach_the_user_s_freecad):
+def test_the_server_test_asks_health(server):
     import sdk
 
-    with pytest.raises(ValueError, match=PROVIDER):
+    assert sdk.test_server("http://gateway:8000", "secret") == "ok"
+    assert server[-1] == ("http://gateway:8000/v1/health", "Bearer secret")
+    assert "Daedalus" not in sdk.providers()
+
+
+def test_without_the_server_section_the_panel_is_told_where_to_set_it(the_settings_never_reach_the_user_s_freecad):
+    import sdk
+
+    with pytest.raises(ValueError, match="Preferences"):
         sdk.list_scans()

@@ -117,13 +117,28 @@ def set_base_url_for_provider(provider, url):
     _settings.instance().set_base_url_for_provider(provider, url)
 
 
-def _server():
-    from core.daedalus_server import PROVIDER
+def get_server():
+    """``(address, token)`` of the Daedalus server, ``''`` where unset."""
+    return _settings.instance().get_server()
 
-    address = _settings.instance().get_base_url_for_provider(PROVIDER)
+
+def set_server(address, token):
+    """Store the Daedalus server's address and token."""
+    _settings.instance().set_server(address, token)
+
+
+def test_server(address, token):
+    """The status `GET /v1/health` reports; raises if the server does not answer."""
+    from core import daedalus_server
+
+    return daedalus_server.health(address, token)
+
+
+def _server():
+    address, token = get_server()
     if not address:
-        raise ValueError("Add a provider named %s on the Providers page, with the server's address and token." % PROVIDER)
-    return address, _settings.instance().get_api_key_for_provider(PROVIDER)
+        raise ValueError("Set the Daedalus server's address and token in Preferences, Daedalus, Server.")
+    return address, token
 
 
 def list_scans():

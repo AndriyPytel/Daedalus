@@ -1,11 +1,10 @@
 """
 The Daedalus server as the panel reaches it: the scans it lists and the FCStd of one.
 
-The address and token are those of the provider named `PROVIDER` on the Providers page; the address is the root of the gateway, `/v1/...` is added here.
+The address is the root of the gateway, `/v1/...` is added here; the address and token come from the Daedalus server section of Preferences.
 """
 import httpx
 
-PROVIDER = "Daedalus"
 TIMEOUT = 60
 
 
@@ -13,6 +12,11 @@ def _get(address, token, path):
     response = httpx.get(address.rstrip("/") + path, headers={"Authorization": "Bearer " + token}, timeout=TIMEOUT)
     response.raise_for_status()
     return response
+
+
+def health(address, token):
+    """The status the server's `GET /v1/health` reports."""
+    return _get(address, token, "/v1/health").json()["status"]
 
 
 def scans(address, token):
