@@ -1,0 +1,4870 @@
+{
+ "objects": [
+  {
+   "parentIdentifier": null,
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "5712B3B7-E339-416A-B258-7C061CBB0A0E",
+   "confidence": {
+    "low": {}
+   },
+   "transform": [
+    0.9986053,
+    0,
+    -0.05279798,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.052797943,
+    0,
+    0.9986053,
+    0,
+    2.8166428,
+    0.40083018,
+    -2.3538353,
+    1
+   ],
+   "dimensions": [
+    2.4220586,
+    2.3842406,
+    0.6843121
+   ]
+  },
+  {
+   "parentIdentifier": null,
+   "attributes": {
+    "SofaType": "rectangular"
+   },
+   "category": {
+    "sofa": {}
+   },
+   "story": 0,
+   "identifier": "F3BB066C-BD46-412C-A4A1-764D2077D97C",
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    0.9986424,
+    0,
+    -0.052090365,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.052090332,
+    0,
+    0.9986424,
+    0,
+    1.7848603,
+    -0.27034447,
+    -5.236368,
+    1
+   ],
+   "dimensions": [
+    2.4853516,
+    1.0418913,
+    1.0129229
+   ]
+  },
+  {
+   "parentIdentifier": null,
+   "attributes": {
+    "SofaType": "rectangular"
+   },
+   "category": {
+    "sofa": {}
+   },
+   "story": 0,
+   "identifier": "EEFDCAB7-BD0D-4A98-BC4D-A10663739E49",
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    -0.99864244,
+    0,
+    0.052090503,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    -0.052090466,
+    0,
+    -0.9986424,
+    0,
+    6.481931,
+    -0.30577075,
+    -0.41561916,
+    1
+   ],
+   "dimensions": [
+    2.5303075,
+    0.97103864,
+    1.10053
+   ]
+  },
+  {
+   "parentIdentifier": null,
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "79DE48C9-8CA4-421B-B6E2-EABEF0E4259F",
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    0.052090906,
+    0,
+    0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.9986424,
+    0,
+    0.05209094,
+    0,
+    4.5749598,
+    0.3661622,
+    -5.1304464,
+    1
+   ],
+   "dimensions": [
+    1.5151523,
+    2.3149047,
+    0.54492193
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    2.243763,
+    0.9292759,
+    0.6423101
+   ],
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "BB98D945-3368-40F8-BD8E-898E54460C32",
+   "transform": [
+    0.052090406,
+    0,
+    0.99864227,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    -0.9986422,
+    0,
+    0.052090436,
+    0,
+    10.532511,
+    -0.32665214,
+    -1.8142736,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "shelf"
+   },
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    0.9815091,
+    2.196404,
+    0.4116295
+   ],
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "7D3CA52F-2971-41D9-8120-3BAC0B7848A4",
+   "transform": [
+    0.9986423,
+    0,
+    -0.052091278,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.05209124,
+    0,
+    0.99864227,
+    0,
+    -0.24996646,
+    0.30691192,
+    -5.4312835,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "confidence": {
+    "medium": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    0.68154377,
+    2.5036483,
+    0.64604336
+   ],
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "F7D09AD8-569E-4817-A19E-5D6049EA0839",
+   "transform": [
+    0.05209025,
+    0,
+    0.9986423,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    -0.99864227,
+    0,
+    0.05209028,
+    0,
+    10.603328,
+    0.46053407,
+    -0.42081863,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "confidence": {
+    "low": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    1.2001953,
+    0.9818967,
+    0.8764652
+   ],
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "C598DE6D-696A-474D-9FD2-3DFD2A9DC614",
+   "transform": [
+    -0.052090313,
+    0,
+    -0.9986424,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.9986423,
+    0,
+    -0.052090343,
+    0,
+    8.5671835,
+    -0.30034173,
+    -0.6430284,
+    1
+   ]
+  },
+  {
+   "attributes": {},
+   "confidence": {
+    "low": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    1.7314453,
+    0.58581936,
+    1.9994283
+   ],
+   "category": {
+    "bed": {}
+   },
+   "story": 0,
+   "identifier": "58986345-D0A2-40EA-B239-3D4F207466D5",
+   "transform": [
+    -0.9986424,
+    0,
+    0.05209051,
+    0,
+    0,
+    1.0000001,
+    0,
+    0,
+    -0.052090485,
+    0,
+    -0.9986425,
+    0,
+    0.51300097,
+    -0.4983804,
+    -0.5543308,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "confidence": {
+    "medium": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    1.4890963,
+    0.9292759,
+    0.6428224
+   ],
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "CCFB7F08-F2D4-4024-9C72-7FE9835DF0B7",
+   "transform": [
+    0.9986424,
+    0,
+    -0.052090455,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.052090418,
+    0,
+    0.9986423,
+    0,
+    9.436966,
+    -0.32665214,
+    -2.5303419,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    2.0547707,
+    0.98496604,
+    0.40830877
+   ],
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "D62205CF-E551-4301-90B0-1B1412625090",
+   "transform": [
+    0.052090675,
+    0,
+    0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.9986424,
+    0,
+    0.05209071,
+    0,
+    10.644459,
+    1.2185305,
+    -1.9142954,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    1.7161076,
+    0.98496604,
+    0.45172128
+   ],
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "348A4CD9-3DA6-493F-B96E-1D3F77506298",
+   "transform": [
+    0.9986423,
+    0,
+    -0.052090745,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.052090712,
+    0,
+    0.9986423,
+    0,
+    9.537467,
+    1.2185305,
+    -2.6695395,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "shelf"
+   },
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    0.8288053,
+    1.8323619,
+    0.40380228
+   ],
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "B9DB1F6D-2074-4AD6-BE69-EE4FE9580D1F",
+   "transform": [
+    0.9554579,
+    0,
+    -0.29512718,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.29512715,
+    0,
+    0.95545787,
+    0,
+    -0.11816661,
+    0.12489084,
+    -2.3236601,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "confidence": {
+    "low": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    2.008789,
+    0.7279375,
+    0.4066161
+   ],
+   "category": {
+    "storage": {}
+   },
+   "story": 0,
+   "identifier": "3E8F5663-920B-4C66-B9ED-3CC5458D4E59",
+   "transform": [
+    -0.9986052,
+    0,
+    0.052797936,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.0527979,
+    0,
+    -0.9986052,
+    0,
+    1.99195,
+    -0.4273213,
+    -3.0050616,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "ChairArmType": "existing",
+    "ChairType": "swivel",
+    "ChairBackType": "existing",
+    "ChairLegType": "star"
+   },
+   "confidence": {
+    "low": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    0.58129895,
+    1.2633419,
+    0.63110334
+   ],
+   "category": {
+    "chair": {}
+   },
+   "story": 0,
+   "identifier": "9E9B0A8E-305E-41A1-8C8C-74BEC805A237",
+   "transform": [
+    0.9728731,
+    0,
+    0.23133922,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.23133925,
+    0,
+    0.9728731,
+    0,
+    2.7013125,
+    -0.15961917,
+    -1.0043354,
+    1
+   ]
+  },
+  {
+   "attributes": {},
+   "confidence": {
+    "medium": {}
+   },
+   "parentIdentifier": null,
+   "category": {
+    "refrigerator": {}
+   },
+   "dimensions": [
+    0.63452184,
+    1.8796139,
+    0.7167969
+   ],
+   "story": 0,
+   "identifier": "DE4F924A-8CDE-49F1-856F-4C70E348330D",
+   "transform": [
+    0.99864227,
+    0,
+    -0.05209085,
+    0,
+    0,
+    1.0000001,
+    0,
+    0,
+    0.052090824,
+    0,
+    0.9986424,
+    0,
+    8.355657,
+    0.1485169,
+    -2.4721553,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "TableType": "coffee",
+    "TableShapeType": "rectangular"
+   },
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "category": {
+    "table": {}
+   },
+   "dimensions": [
+    0.97606975,
+    0.69429755,
+    0.61590713
+   ],
+   "story": 0,
+   "identifier": "0BAEEAA6-9A2B-43EF-A742-B8D99E9E1BFE",
+   "transform": [
+    0.99860513,
+    0,
+    -0.05279791,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.052797873,
+    0,
+    0.99860513,
+    0,
+    1.9000412,
+    -0.44414136,
+    -3.9518418,
+    1
+   ]
+  },
+  {
+   "attributes": {},
+   "confidence": {
+    "medium": {}
+   },
+   "parentIdentifier": null,
+   "category": {
+    "bathtub": {}
+   },
+   "dimensions": [
+    1.6123288,
+    0.6137601,
+    0.8168451
+   ],
+   "story": 0,
+   "identifier": "E20C5A27-6420-40EA-B0E8-2B5D34F85B9B",
+   "transform": [
+    0.9986425,
+    0,
+    -0.052088413,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.052088376,
+    0,
+    0.99864244,
+    0,
+    5.754948,
+    -0.48441002,
+    -5.541622,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "StorageType": "cabinet"
+   },
+   "confidence": {
+    "low": {}
+   },
+   "parentIdentifier": null,
+   "category": {
+    "storage": {}
+   },
+   "dimensions": [
+    0.8146973,
+    0.5583496,
+    0.7043458
+   ],
+   "story": 0,
+   "identifier": "373954EE-064C-4CB9-A0A9-E0095116BFA9",
+   "transform": [
+    0.9986425,
+    0,
+    -0.052090406,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.05209037,
+    0,
+    0.99864244,
+    0,
+    8.306592,
+    1.4145514,
+    -2.4584327,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "ChairBackType": "existing",
+    "ChairLegType": "four",
+    "ChairType": "dining",
+    "ChairArmType": "missing"
+   },
+   "confidence": {
+    "low": {}
+   },
+   "parentIdentifier": "C598DE6D-696A-474D-9FD2-3DFD2A9DC614",
+   "category": {
+    "chair": {}
+   },
+   "dimensions": [
+    0.45568863,
+    1.0097158,
+    0.52783144
+   ],
+   "story": 0,
+   "identifier": "7BFF1006-F0F2-41DE-8442-751252786C19",
+   "transform": [
+    0.052087814,
+    0,
+    0.99864244,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.99864244,
+    0,
+    0.052087847,
+    0,
+    8.925753,
+    -0.28643224,
+    -0.66173196,
+    1
+   ]
+  },
+  {
+   "attributes": {
+    "ChairBackType": "existing",
+    "ChairType": "dining",
+    "ChairArmType": "missing",
+    "ChairLegType": "four"
+   },
+   "confidence": {
+    "low": {}
+   },
+   "parentIdentifier": "C598DE6D-696A-474D-9FD2-3DFD2A9DC614",
+   "category": {
+    "chair": {}
+   },
+   "dimensions": [
+    0.4556886,
+    1.0097158,
+    0.52783203
+   ],
+   "story": 0,
+   "identifier": "99A27807-87C6-4D51-BD97-55A7929F4BA2",
+   "transform": [
+    -0.052089907,
+    0,
+    -0.9986423,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.9986423,
+    0,
+    -0.05208994,
+    0,
+    8.208612,
+    -0.28643215,
+    -0.6243247,
+    1
+   ]
+  },
+  {
+   "attributes": {},
+   "confidence": {
+    "medium": {}
+   },
+   "parentIdentifier": null,
+   "category": {
+    "washerDryer": {}
+   },
+   "dimensions": [
+    0.6933035,
+    0.9125059,
+    0.6611325
+   ],
+   "story": 0,
+   "identifier": "3947259E-EE4F-4D9B-B013-884BDE50E43E",
+   "transform": [
+    -0.052088793,
+    0,
+    -0.99864244,
+    0,
+    0,
+    1.0000001,
+    0,
+    0,
+    0.99864256,
+    0,
+    -0.052088834,
+    0,
+    5.3545804,
+    -0.3350371,
+    -4.703937,
+    1
+   ]
+  },
+  {
+   "attributes": {},
+   "confidence": {
+    "medium": {}
+   },
+   "parentIdentifier": null,
+   "dimensions": [
+    0.4051512,
+    0.85289145,
+    0.7763588
+   ],
+   "category": {
+    "toilet": {}
+   },
+   "story": 0,
+   "identifier": "1EBAC46C-3227-470E-B503-0E2DFA234032",
+   "transform": [
+    0.99864227,
+    0,
+    -0.05209181,
+    0,
+    0,
+    1.0000001,
+    0,
+    0,
+    0.052091785,
+    0,
+    0.9986424,
+    0,
+    7.457929,
+    -0.3648444,
+    -5.650719,
+    1
+   ]
+  },
+  {
+   "attributes": {},
+   "confidence": {
+    "low": {}
+   },
+   "parentIdentifier": "CCFB7F08-F2D4-4024-9C72-7FE9835DF0B7",
+   "dimensions": [
+    0.62280166,
+    0.23660558,
+    0.47424296
+   ],
+   "category": {
+    "sink": {}
+   },
+   "story": 0,
+   "identifier": "3DEA599D-15B9-49F4-9A83-562053021CA3",
+   "transform": [
+    0.99864227,
+    0,
+    -0.052091315,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.05209128,
+    0,
+    0.99864227,
+    0,
+    9.435099,
+    0.019682981,
+    -2.5142667,
+    1
+   ]
+  },
+  {
+   "attributes": {},
+   "confidence": {
+    "low": {}
+   },
+   "parentIdentifier": "BB98D945-3368-40F8-BD8E-898E54460C32",
+   "dimensions": [
+    0.526001,
+    0.23502856,
+    0.4433594
+   ],
+   "category": {
+    "sink": {}
+   },
+   "story": 0,
+   "identifier": "F382F6C6-FAA8-4512-B202-82B1A366C27A",
+   "transform": [
+    0.052088432,
+    0,
+    0.99864244,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    -0.9986424,
+    0,
+    0.05208846,
+    0,
+    10.559888,
+    0.02047149,
+    -1.2374263,
+    1
+   ]
+  },
+  {
+   "story": 0,
+   "dimensions": [
+    0.9201662,
+    0.53393555,
+    0.10000001
+   ],
+   "transform": [
+    0.05209059,
+    0,
+    0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.9986424,
+    0,
+    0.052090622,
+    0,
+    4.833862,
+    0.6289002,
+    -0.5144521,
+    1
+   ],
+   "attributes": {},
+   "parentIdentifier": null,
+   "identifier": "ABD35D5F-DD96-4B8C-9D36-C5ABD1031D3A",
+   "category": {
+    "television": {}
+   },
+   "confidence": {
+    "low": {}
+   }
+  }
+ ],
+ "walls": [
+  {
+   "dimensions": [
+    5.6870866,
+    2.6069567,
+    0
+   ],
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "transform": [
+    -0.9986424,
+    0,
+    0.052090593,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.05209056,
+    0,
+    -0.9986424,
+    0,
+    2.4074721,
+    0.51218826,
+    0.3479241,
+    1
+   ],
+   "story": 0,
+   "curve": null,
+   "completedEdges": [],
+   "category": {
+    "wall": {}
+   },
+   "identifier": "92AF9782-B4BA-44C8-8B57-F842CD984AEE",
+   "polygonCorners": []
+  },
+  {
+   "dimensions": [
+    5.704252,
+    2.6069567,
+    0
+   ],
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "transform": [
+    -0.9986423,
+    0,
+    0.052090608,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.052090574,
+    0,
+    -0.9986423,
+    0,
+    8.095408,
+    0.51218826,
+    0.05123326,
+    1
+   ],
+   "story": 0,
+   "curve": null,
+   "completedEdges": [],
+   "category": {
+    "wall": {}
+   },
+   "identifier": "EA1C8F45-BC04-4861-9505-DE0F2B68ABF5",
+   "polygonCorners": []
+  },
+  {
+   "dimensions": [
+    2.9715626,
+    2.6069567,
+    0
+   ],
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "transform": [
+    0.052090567,
+    0,
+    0.9986423,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.9986423,
+    0,
+    0.0520906,
+    0,
+    10.866267,
+    0.51218826,
+    -1.5810999,
+    1
+   ],
+   "story": 0,
+   "curve": null,
+   "completedEdges": [],
+   "category": {
+    "wall": {}
+   },
+   "identifier": "B881A4BE-CCB7-4956-8527-B58EF5CDE05A",
+   "polygonCorners": []
+  },
+  {
+   "dimensions": [
+    0.8709856,
+    2.6069567,
+    0
+   ],
+   "confidence": {
+    "high": {}
+   },
+   "parentIdentifier": null,
+   "transform": [
+    0.9986423,
+    0,
+    -0.052090913,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.05209088,
+    0,
+    0.9986423,
+    0,
+    7.4347534,
+    0.51218826,
+    -6.038219,
+    1
+   ],
+   "story": 0,
+   "curve": null,
+   "completedEdges": [],
+   "category": {
+    "wall": {}
+   },
+   "identifier": "E4B999B1-6393-4A85-B185-B8DE87C33AFB",
+   "polygonCorners": []
+  },
+  {
+   "completedEdges": [],
+   "dimensions": [
+    0.61938846,
+    2.6069567,
+    0
+   ],
+   "identifier": "42094E10-A897-4E84-B904-961111E5EE6E",
+   "story": 0,
+   "curve": null,
+   "transform": [
+    -0.9986423,
+    0,
+    0.052090522,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.05209049,
+    0,
+    -0.9986423,
+    0,
+    0.7123168,
+    0.51218826,
+    -2.8106523,
+    1
+   ],
+   "parentIdentifier": null,
+   "confidence": {
+    "high": {}
+   },
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   }
+  },
+  {
+   "completedEdges": [],
+   "dimensions": [
+    0.25048164,
+    2.6069567,
+    0
+   ],
+   "identifier": "581CED02-2FEE-4039-BD24-4DAB894C10D8",
+   "story": 0,
+   "curve": null,
+   "transform": [
+    0.3921691,
+    0,
+    -0.9198931,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.9198931,
+    0,
+    0.39216906,
+    0,
+    0.97247493,
+    0.51218826,
+    -2.7115765,
+    1
+   ],
+   "parentIdentifier": null,
+   "confidence": {
+    "high": {}
+   },
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   }
+  },
+  {
+   "completedEdges": [],
+   "dimensions": [
+    0.2800003,
+    2.6069567,
+    0
+   ],
+   "identifier": "EA560F0A-61FC-4898-8357-A28B8A55AC48",
+   "story": 0,
+   "curve": null,
+   "transform": [
+    0.052090477,
+    0,
+    0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.9986424,
+    0,
+    0.05209051,
+    0,
+    0.4103357,
+    0.51218826,
+    -2.6547103,
+    1
+   ],
+   "parentIdentifier": null,
+   "confidence": {
+    "high": {}
+   },
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   }
+  },
+  {
+   "completedEdges": [],
+   "dimensions": [
+    0.26811883,
+    2.6069567,
+    0
+   ],
+   "identifier": "B5834622-3B41-466C-B9FE-9746F0521E1B",
+   "story": 0,
+   "curve": null,
+   "transform": [
+    0.44899392,
+    0,
+    0.8935348,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.8935348,
+    0,
+    0.44899395,
+    0,
+    0.98355126,
+    0.51218826,
+    -2.4765816,
+    1
+   ],
+   "parentIdentifier": null,
+   "confidence": {
+    "high": {}
+   },
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   }
+  },
+  {
+   "completedEdges": [],
+   "dimensions": [
+    4.172282,
+    2.6069567,
+    0
+   ],
+   "identifier": "AD64310A-91DE-4DE3-9B78-C8DEB575A5CB",
+   "story": 0,
+   "curve": null,
+   "transform": [
+    -0.99860525,
+    0,
+    0.052797914,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.052797876,
+    0,
+    -0.99860525,
+    0,
+    3.0065906,
+    0.51218826,
+    -2.7065122,
+    1
+   ],
+   "parentIdentifier": null,
+   "confidence": {
+    "high": {}
+   },
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   }
+  },
+  {
+   "completedEdges": [],
+   "dimensions": [
+    2.9885402,
+    2.6069567,
+    0
+   ],
+   "identifier": "28CE6FFA-626D-4B9F-B5C6-67149EE2CE79",
+   "story": 0,
+   "curve": null,
+   "transform": [
+    -0.052090496,
+    0,
+    -0.99864244,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.99864244,
+    0,
+    -0.05209053,
+    0,
+    -0.510048,
+    0.51218826,
+    -0.99619526,
+    1
+   ],
+   "parentIdentifier": null,
+   "confidence": {
+    "high": {}
+   },
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   }
+  },
+  {
+   "category": {
+    "wall": {}
+   },
+   "identifier": "7B72AAA3-920E-4903-A038-324FC49D2C25",
+   "completedEdges": [],
+   "polygonCorners": [],
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    -0.05209061,
+    0,
+    -0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.9986424,
+    0,
+    -0.052090645,
+    0,
+    -0.6693306,
+    0.51218826,
+    -4.049846,
+    1
+   ],
+   "parentIdentifier": null,
+   "dimensions": [
+    3.127065,
+    2.6069567,
+    0
+   ],
+   "curve": null,
+   "story": 0
+  },
+  {
+   "category": {
+    "wall": {}
+   },
+   "identifier": "C5A57454-E01B-4C4B-9DA4-A0EBF004E718",
+   "completedEdges": [],
+   "polygonCorners": [],
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    -0.955458,
+    0,
+    0.2951273,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.29512727,
+    0,
+    -0.9554579,
+    0,
+    -0.092421144,
+    0.51218826,
+    -2.6414785,
+    1
+   ],
+   "parentIdentifier": null,
+   "dimensions": [
+    1.0371239,
+    2.6069567,
+    0
+   ],
+   "curve": null,
+   "story": 0
+  },
+  {
+   "category": {
+    "wall": {}
+   },
+   "identifier": "A12F790A-C916-46E2-B0CC-03E5B2F15B67",
+   "completedEdges": [],
+   "polygonCorners": [],
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.9986424,
+    0,
+    -0.05209069,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.052090656,
+    0,
+    0.9986424,
+    0,
+    9.41115,
+    0.51218826,
+    -2.9930003,
+    1
+   ],
+   "parentIdentifier": null,
+   "dimensions": [
+    2.7591884,
+    2.6069567,
+    0
+   ],
+   "curve": null,
+   "story": 0
+  },
+  {
+   "category": {
+    "wall": {}
+   },
+   "identifier": "10CB24CA-519F-462D-BA70-03427BBB9594",
+   "completedEdges": [],
+   "polygonCorners": [],
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.99864227,
+    0,
+    -0.05209042,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.052090395,
+    0,
+    0.9986424,
+    0,
+    2.0889146,
+    0.51218826,
+    -5.759378,
+    1
+   ],
+   "parentIdentifier": null,
+   "dimensions": [
+    5.6871023,
+    2.6069567,
+    0
+   ],
+   "curve": null,
+   "story": 0
+  },
+  {
+   "curve": null,
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   },
+   "story": 0,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.99864244,
+    0,
+    -0.052087992,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.05208796,
+    0,
+    0.99864244,
+    0,
+    5.964228,
+    0.51218826,
+    -5.9615164,
+    1
+   ],
+   "dimensions": [
+    2.0740619,
+    2.6069567,
+    0
+   ],
+   "completedEdges": [],
+   "parentIdentifier": null,
+   "identifier": "E8B98668-E343-44D7-B6C1-0EAD01804709"
+  },
+  {
+   "curve": null,
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   },
+   "story": 0,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    -0.05208945,
+    0,
+    -0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.9986424,
+    0,
+    -0.052089483,
+    0,
+    4.969516,
+    0.51218826,
+    -5.123181,
+    1
+   ],
+   "dimensions": [
+    1.5707693,
+    2.6069567,
+    0
+   ],
+   "completedEdges": [],
+   "parentIdentifier": null,
+   "identifier": "2E66B635-7E87-470D-ACB6-55C2C732EFA6"
+  },
+  {
+   "curve": null,
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   },
+   "story": 0,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.052090686,
+    0,
+    0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.9986424,
+    0,
+    0.05209072,
+    0,
+    7.9076276,
+    0.51218826,
+    -5.332905,
+    1
+   ],
+   "dimensions": [
+    1.457978,
+    2.6069567,
+    0
+   ],
+   "completedEdges": [],
+   "parentIdentifier": null,
+   "identifier": "AD14AEB3-A594-4E2C-A70C-74B7743F029E"
+  },
+  {
+   "curve": null,
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   },
+   "story": 0,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.05209057,
+    0,
+    0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.9986424,
+    0,
+    0.052090604,
+    0,
+    7.989516,
+    0.51218826,
+    -3.763021,
+    1
+   ],
+   "dimensions": [
+    1.6860584,
+    2.6069567,
+    0
+   ],
+   "completedEdges": [],
+   "parentIdentifier": null,
+   "identifier": "D7A97650-42D4-4217-A8F7-D4ADD1B19D42"
+  },
+  {
+   "curve": null,
+   "polygonCorners": [],
+   "category": {
+    "wall": {}
+   },
+   "story": 0,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.9836835,
+    0,
+    -0.17990799,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.17990796,
+    0,
+    0.98368347,
+    0,
+    7.513636,
+    0.51218826,
+    -4.5259023,
+    1
+   ],
+   "dimensions": [
+    0.8782623,
+    2.6069567,
+    0
+   ],
+   "completedEdges": [],
+   "parentIdentifier": null,
+   "identifier": "14B602F9-B9E7-4037-B8DB-E5F87031F37C"
+  },
+  {
+   "parentIdentifier": null,
+   "completedEdges": [],
+   "category": {
+    "wall": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "85BC11BF-0BF2-4BC8-B5C1-8B48E83B8A1B",
+   "curve": null,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.9986424,
+    0,
+    -0.052089192,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.05208916,
+    0,
+    0.9986424,
+    0,
+    6.046047,
+    0.51218826,
+    -4.3928804,
+    1
+   ],
+   "dimensions": [
+    2.0740597,
+    2.6069567,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": null,
+   "completedEdges": [],
+   "category": {
+    "wall": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "C4E5002D-1131-438E-8116-EF1ADD2DB93B",
+   "curve": null,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.052088007,
+    0,
+    0.9986425,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.9986425,
+    0,
+    0.05208804,
+    0,
+    7.0407605,
+    0.51218826,
+    -5.2312164,
+    1
+   ],
+   "dimensions": [
+    1.5707668,
+    2.6069567,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": null,
+   "completedEdges": [],
+   "category": {
+    "wall": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "6E2A416D-0283-43F8-B805-A86CDCDD5D5F",
+   "curve": null,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    -0.052087296,
+    0,
+    -0.99864256,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.99864256,
+    0,
+    -0.05208733,
+    0,
+    5.168488,
+    0.51218826,
+    -1.3084269,
+    1
+   ],
+   "dimensions": [
+    3.0205586,
+    2.6069567,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": null,
+   "completedEdges": [],
+   "category": {
+    "wall": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "D0CA7DAE-0D95-4BF0-B79D-918F00D16B48",
+   "curve": null,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    -0.05208783,
+    0,
+    -0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.9986425,
+    0,
+    -0.05208787,
+    0,
+    5.050124,
+    0.51218826,
+    -3.5777595,
+    1
+   ],
+   "dimensions": [
+    1.5242763,
+    2.6069567,
+    0
+   ]
+  }
+ ],
+ "rooms": [
+  {
+   "doors": [
+    {
+     "dimensions": [
+      0.62339747,
+      2.059287,
+      0
+     ],
+     "identifier": "0BC43D95-A1FA-427F-B125-8B10C380E5BA",
+     "curve": null,
+     "parentIdentifier": "85BC11BF-0BF2-4BC8-B5C1-8B48E83B8A1B",
+     "story": 0,
+     "completedEdges": [],
+     "polygonCorners": [],
+     "category": {
+      "door": {
+       "isOpen": false
+      }
+     },
+     "transform": [
+      0.99843746,
+      0,
+      -0.05587828,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.055878256,
+      0,
+      0.9984376,
+      0,
+      6.0495305,
+      0.23835345,
+      -4.393189,
+      1
+     ],
+     "confidence": {
+      "medium": {}
+     }
+    },
+    {
+     "dimensions": [
+      0.84011513,
+      1.957699,
+      0
+     ],
+     "identifier": "1BE67B61-AC3C-459E-B3D4-ECA71D61F540",
+     "curve": null,
+     "parentIdentifier": "D7A97650-42D4-4217-A8F7-D4ADD1B19D42",
+     "story": 0,
+     "completedEdges": [],
+     "polygonCorners": [],
+     "category": {
+      "door": {
+       "isOpen": false
+      }
+     },
+     "transform": [
+      0.054663043,
+      0,
+      0.9985048,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.9985048,
+      0,
+      0.054663077,
+      0,
+      7.9847674,
+      0.18755944,
+      -3.8518844,
+      1
+     ],
+     "confidence": {
+      "high": {}
+     }
+    },
+    {
+     "identifier": "F71EC5A3-4DA3-49B8-A2F7-A235F9A9DAA2",
+     "dimensions": [
+      0.6235525,
+      2.08319,
+      0
+     ],
+     "curve": null,
+     "parentIdentifier": "14B602F9-B9E7-4037-B8DB-E5F87031F37C",
+     "story": 0,
+     "completedEdges": [],
+     "polygonCorners": [],
+     "category": {
+      "door": {
+       "isOpen": false
+      }
+     },
+     "transform": [
+      0.98557246,
+      0,
+      -0.16925439,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.16925435,
+      0,
+      0.98557246,
+      0,
+      7.584975,
+      0.25030488,
+      -4.537088,
+      1
+     ],
+     "confidence": {
+      "medium": {}
+     }
+    },
+    {
+     "identifier": "62CB6080-D414-42D3-B175-6635D46F53BC",
+     "dimensions": [
+      0.76197445,
+      2.0413594,
+      0
+     ],
+     "curve": null,
+     "parentIdentifier": "6E2A416D-0283-43F8-B805-A86CDCDD5D5F",
+     "story": 0,
+     "completedEdges": [],
+     "polygonCorners": [],
+     "category": {
+      "door": {
+       "isOpen": true
+      }
+     },
+     "transform": [
+      -0.05587577,
+      0,
+      -0.9984377,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.9984377,
+      0,
+      -0.055875804,
+      0,
+      5.145993,
+      0.22938974,
+      -1.9195092,
+      1
+     ],
+     "confidence": {
+      "medium": {}
+     }
+    },
+    {
+     "identifier": "1E0A5E8D-E505-47D0-A5AD-2224C41C6036",
+     "dimensions": [
+      0.77558047,
+      2.1011171,
+      0
+     ],
+     "curve": null,
+     "parentIdentifier": "D0CA7DAE-0D95-4BF0-B79D-918F00D16B48",
+     "story": 0,
+     "completedEdges": [],
+     "polygonCorners": [],
+     "category": {
+      "door": {
+       "isOpen": true
+      }
+     },
+     "transform": [
+      -0.057148743,
+      0,
+      -0.9983658,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.9983657,
+      0,
+      -0.057148773,
+      0,
+      5.031953,
+      0.25926852,
+      -3.932,
+      1
+     ],
+     "confidence": {
+      "medium": {}
+     }
+    }
+   ],
+   "floors": [
+    {
+     "parentIdentifier": null,
+     "category": {
+      "floor": {}
+     },
+     "story": 0,
+     "confidence": {
+      "high": {}
+     },
+     "dimensions": [
+      11.425922,
+      6.2834325,
+      0
+     ],
+     "completedEdges": [],
+     "identifier": "0381C31B-13CA-409A-84C1-F2D12D806595",
+     "polygonCorners": [
+      [
+       -5.671729,
+       -3.1115527,
+       5.9604645e-08
+      ],
+      [
+       -5.6877913,
+       -0.098656654,
+       5.9604645e-08
+      ],
+      [
+       -5.704749,
+       3.0822322,
+       5.9604645e-08
+      ],
+      [
+       -0.015485764,
+       2.9905994,
+       5.9604645e-08
+      ],
+      [
+       2.064909,
+       3.0215933,
+       5.9604645e-08
+      ],
+      [
+       2.931436,
+       3.026213,
+       5.9604645e-08
+      ],
+      [
+       2.9391894,
+       1.5717785,
+       5.9604645e-08
+      ],
+      [
+       2.9460206,
+       -0.08731103,
+       5.9604645e-08
+      ],
+      [
+       5.6973615,
+       -0.12467742,
+       5.9604645e-08
+      ],
+      [
+       5.7129607,
+       -3.0508587,
+       5.9604645e-08
+      ],
+      [
+       0.020730019,
+       -3.0812054,
+       5.9604645e-08
+      ]
+     ],
+     "curve": null,
+     "transform": [
+      0.9987213,
+      0,
+      -0.05055301,
+      0,
+      -0.050552975,
+      0,
+      -0.9987214,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      5.0879073,
+      -0.7912901,
+      -2.8803701,
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "story": 0,
+     "center": [
+      3.987534,
+      0.54492986,
+      -3.372365
+     ],
+     "label": "livingRoom"
+    },
+    {
+     "story": 0,
+     "center": [
+      2.2837868,
+      0.54492986,
+      -1.082658
+     ],
+     "label": "bedroom"
+    },
+    {
+     "story": 0,
+     "center": [
+      9.397148,
+      0.54492986,
+      -1.4821018
+     ],
+     "label": "kitchen"
+    },
+    {
+     "label": "bathroom",
+     "story": 0,
+     "center": [
+      6.396482,
+      0.54492986,
+      -5.264845
+     ]
+    }
+   ],
+   "story": 0,
+   "walls": [
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      -0.9984376,
+      0,
+      0.055876523,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.055876497,
+      0,
+      -0.9984377,
+      0,
+      2.4225516,
+      0.51218826,
+      0.3548876,
+      1
+     ],
+     "dimensions": [
+      5.6925397,
+      2.6069567,
+      0
+     ],
+     "identifier": "92AF9782-B4BA-44C8-8B57-F842CD984AEE",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      -0.9984377,
+      0,
+      0.05587668,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.055876646,
+      0,
+      -0.9984377,
+      0,
+      8.106083,
+      0.51218826,
+      0.03681423,
+      1
+     ],
+     "dimensions": [
+      5.6923113,
+      2.6069567,
+      0
+     ],
+     "identifier": "EA1C8F45-BC04-4861-9505-DE0F2B68ABF5",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.05587649,
+      0,
+      0.9984376,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.9984377,
+      0,
+      0.05587653,
+      0,
+      10.866039,
+      0.51218826,
+      -1.5830451,
+      1
+     ],
+     "dimensions": [
+      2.9262228,
+      2.6069567,
+      0
+     ],
+     "identifier": "B881A4BE-CCB7-4956-8527-B58EF5CDE05A",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.99843764,
+      0,
+      -0.05587649,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.055876456,
+      0,
+      0.99843764,
+      0,
+      7.430017,
+      0.51218826,
+      -6.0266967,
+      1
+     ],
+     "dimensions": [
+      0.8665389,
+      2.6069567,
+      0
+     ],
+     "identifier": "E4B999B1-6393-4A85-B185-B8DE87C33AFB",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      -0.9984376,
+      0,
+      0.055876825,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.05587679,
+      0,
+      -0.9984376,
+      0,
+      0.7128305,
+      0.51218826,
+      -2.8118577,
+      1
+     ],
+     "identifier": "42094E10-A897-4E84-B904-961111E5EE6E",
+     "dimensions": [
+      0.62054443,
+      2.6069567,
+      0
+     ],
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.3921692,
+      0,
+      -0.9198931,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.9198931,
+      0,
+      0.39216918,
+      0,
+      0.9729887,
+      0.51218826,
+      -2.7127814,
+      1
+     ],
+     "dimensions": [
+      0.2531013,
+      2.6069567,
+      0
+     ],
+     "identifier": "581CED02-2FEE-4039-BD24-4DAB894C10D8",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.05587649,
+      0,
+      0.99843764,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.99843764,
+      0,
+      0.055876523,
+      0,
+      0.41086572,
+      0.51218826,
+      -2.6547391,
+      1
+     ],
+     "dimensions": [
+      0.2800002,
+      2.6069567,
+      0
+     ],
+     "identifier": "EA560F0A-61FC-4898-8357-A28B8A55AC48",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.44899392,
+      0,
+      0.8935348,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.8935348,
+      0,
+      0.44899395,
+      0,
+      0.98355126,
+      0.51218826,
+      -2.4765816,
+      1
+     ],
+     "dimensions": [
+      0.26811883,
+      2.6069567,
+      0
+     ],
+     "identifier": "B5834622-3B41-466C-B9FE-9746F0521E1B",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      -0.9984904,
+      0,
+      0.05492546,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.054925427,
+      0,
+      -0.9984904,
+      0,
+      3.0093153,
+      0.51218826,
+      -2.7111137,
+      1
+     ],
+     "dimensions": [
+      4.178219,
+      2.6069567,
+      0
+     ],
+     "identifier": "AD64310A-91DE-4DE3-9B78-C8DEB575A5CB",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      -0.0558765,
+      0,
+      -0.99843776,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.99843776,
+      0,
+      -0.055876534,
+      0,
+      -0.5034476,
+      0.51218826,
+      -0.9901886,
+      1
+     ],
+     "dimensions": [
+      3.012939,
+      2.6069567,
+      0
+     ],
+     "identifier": "28CE6FFA-626D-4B9F-B5C6-67149EE2CE79",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      -0.05587662,
+      0,
+      -0.99843764,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.99843764,
+      0,
+      -0.055876654,
+      0,
+      -0.67649376,
+      0.51218826,
+      -4.0822864,
+      1
+     ],
+     "dimensions": [
+      3.180934,
+      2.6069567,
+      0
+     ],
+     "identifier": "7B72AAA3-920E-4903-A038-324FC49D2C25",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      -0.95702064,
+      0,
+      0.2900196,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.29001954,
+      0,
+      -0.9570207,
+      0,
+      -0.09229042,
+      0.51218826,
+      -2.6444123,
+      1
+     ],
+     "dimensions": [
+      1.0351572,
+      2.6069567,
+      0
+     ],
+     "identifier": "C5A57454-E01B-4C4B-9DA4-A0EBF004E718",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.055875517,
+      0,
+      0.9984377,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.9984377,
+      0,
+      0.05587555,
+      0,
+      8.039062,
+      0.48870987,
+      -2.8618987,
+      1
+     ],
+     "dimensions": [
+      0.1606553,
+      2.56,
+      0
+     ],
+     "identifier": "C8AA436B-C7AF-4E35-954E-3E0619310CD0",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.99931586,
+      0,
+      -0.03698584,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.036985803,
+      0,
+      0.99931586,
+      0,
+      9.40943,
+      0.51218826,
+      -2.9929857,
+      1
+     ],
+     "dimensions": [
+      2.7515948,
+      2.6069567,
+      0
+     ],
+     "identifier": "A12F790A-C916-46E2-B0CC-03E5B2F15B67",
+     "story": 0
+    },
+    {
+     "curve": null,
+     "completedEdges": [],
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "parentIdentifier": null,
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.99940586,
+      0,
+      -0.034462865,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.034462836,
+      0,
+      0.999406,
+      0,
+      2.0779467,
+      0.51218826,
+      -5.768316,
+      1
+     ],
+     "dimensions": [
+      5.690001,
+      2.6069567,
+      0
+     ],
+     "identifier": "10CB24CA-519F-462D-BA70-03427BBB9594",
+     "story": 0
+    },
+    {
+     "parentIdentifier": null,
+     "curve": null,
+     "story": 0,
+     "polygonCorners": [],
+     "transform": [
+      0.99785745,
+      0,
+      -0.06542488,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.065424845,
+      0,
+      0.99785745,
+      0,
+      5.9593406,
+      0.51218826,
+      -5.934425,
+      1
+     ],
+     "confidence": {
+      "high": {}
+     },
+     "category": {
+      "wall": {}
+     },
+     "identifier": "E8B98668-E343-44D7-B6C1-0EAD01804709",
+     "completedEdges": [],
+     "dimensions": [
+      2.0806258,
+      2.6069567,
+      0
+     ]
+    },
+    {
+     "parentIdentifier": null,
+     "curve": null,
+     "story": 0,
+     "polygonCorners": [],
+     "transform": [
+      -0.05712799,
+      0,
+      -0.99836695,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.99836683,
+      0,
+      -0.057128016,
+      0,
+      4.965071,
+      0.51218826,
+      -5.1006556,
+      1
+     ],
+     "confidence": {
+      "high": {}
+     },
+     "category": {
+      "wall": {}
+     },
+     "identifier": "2E66B635-7E87-470D-ACB6-55C2C732EFA6",
+     "completedEdges": [],
+     "dimensions": [
+      1.5339183,
+      2.6069567,
+      0
+     ]
+    },
+    {
+     "dimensions": [
+      1.4544549,
+      2.6069567,
+      0
+     ],
+     "curve": null,
+     "parentIdentifier": null,
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.05587681,
+      0,
+      0.99843764,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.99843764,
+      0,
+      0.055876844,
+      0,
+      7.9032454,
+      0.51218826,
+      -5.324815,
+      1
+     ],
+     "identifier": "AD14AEB3-A594-4E2C-A70C-74B7743F029E",
+     "completedEdges": [],
+     "story": 0
+    },
+    {
+     "dimensions": [
+      1.6591039,
+      2.6069567,
+      0
+     ],
+     "curve": null,
+     "parentIdentifier": null,
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.054664094,
+      0,
+      0.9985048,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.9985048,
+      0,
+      0.054664128,
+      0,
+      7.989227,
+      0.51218826,
+      -3.7704124,
+      1
+     ],
+     "identifier": "D7A97650-42D4-4217-A8F7-D4ADD1B19D42",
+     "completedEdges": [],
+     "story": 0
+    },
+    {
+     "dimensions": [
+      0.87221706,
+      2.6069567,
+      0
+     ],
+     "curve": null,
+     "parentIdentifier": null,
+     "category": {
+      "wall": {}
+     },
+     "polygonCorners": [],
+     "confidence": {
+      "high": {}
+     },
+     "transform": [
+      0.98557234,
+      0,
+      -0.16925433,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.1692543,
+      0,
+      0.9855724,
+      0,
+      7.514064,
+      0.51218826,
+      -4.52491,
+      1
+     ],
+     "identifier": "14B602F9-B9E7-4037-B8DB-E5F87031F37C",
+     "completedEdges": [],
+     "story": 0
+    },
+    {
+     "dimensions": [
+      2.0786083,
+      2.6069567,
+      0
+     ],
+     "identifier": "85BC11BF-0BF2-4BC8-B5C1-8B48E83B8A1B",
+     "curve": null,
+     "parentIdentifier": null,
+     "story": 0,
+     "completedEdges": [],
+     "polygonCorners": [],
+     "category": {
+      "wall": {}
+     },
+     "transform": [
+      0.9984376,
+      0,
+      -0.055877745,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.05587771,
+      0,
+      0.9984376,
+      0,
+      6.0465665,
+      0.51218826,
+      -4.393023,
+      1
+     ],
+     "confidence": {
+      "high": {}
+     }
+    },
+    {
+     "dimensions": [
+      1.5538175,
+      2.6069567,
+      0
+     ],
+     "identifier": "C4E5002D-1131-438E-8116-EF1ADD2DB93B",
+     "curve": null,
+     "parentIdentifier": null,
+     "story": 0,
+     "completedEdges": [],
+     "polygonCorners": [],
+     "category": {
+      "wall": {}
+     },
+     "transform": [
+      0.055876773,
+      0,
+      0.99843764,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.99843764,
+      0,
+      0.055876806,
+      0,
+      7.040836,
+      0.51218826,
+      -5.226792,
+      1
+     ],
+     "confidence": {
+      "high": {}
+     }
+    },
+    {
+     "dimensions": [
+      3.026435,
+      2.6069567,
+      0
+     ],
+     "identifier": "6E2A416D-0283-43F8-B805-A86CDCDD5D5F",
+     "curve": null,
+     "parentIdentifier": null,
+     "story": 0,
+     "completedEdges": [],
+     "polygonCorners": [],
+     "category": {
+      "wall": {}
+     },
+     "transform": [
+      -0.05587551,
+      0,
+      -0.99843776,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.99843776,
+      0,
+      -0.055875544,
+      0,
+      5.1798234,
+      0.51218826,
+      -1.3150053,
+      1
+     ],
+     "confidence": {
+      "high": {}
+     }
+    },
+    {
+     "dimensions": [
+      1.5115609,
+      2.6069567,
+      0
+     ],
+     "identifier": "D0CA7DAE-0D95-4BF0-B79D-918F00D16B48",
+     "curve": null,
+     "parentIdentifier": null,
+     "story": 0,
+     "completedEdges": [],
+     "polygonCorners": [],
+     "category": {
+      "wall": {}
+     },
+     "transform": [
+      -0.05714917,
+      0,
+      -0.99836564,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.9983656,
+      0,
+      -0.05714921,
+      0,
+      5.0520787,
+      0.51218826,
+      -3.5804043,
+      1
+     ],
+     "confidence": {
+      "high": {}
+     }
+    }
+   ],
+   "referenceOriginTransform": [
+    0.0035535349,
+    0,
+    0.9999937,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.9999937,
+    0,
+    0.0035535684,
+    0,
+    -0.036232483,
+    0.0012894945,
+    -0.006206161,
+    1
+   ],
+   "version": 2,
+   "objects": [
+    {
+     "parentIdentifier": null,
+     "category": {
+      "storage": {}
+     },
+     "story": 0,
+     "confidence": {
+      "medium": {}
+     },
+     "dimensions": [
+      0.68154377,
+      2.5036483,
+      0.64604336
+     ],
+     "identifier": "F7D09AD8-569E-4817-A19E-5D6049EA0839",
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "transform": [
+      0.05209025,
+      0,
+      0.9986423,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      -0.99864227,
+      0,
+      0.05209028,
+      0,
+      10.603328,
+      0.46053407,
+      -0.42081863,
+      1
+     ]
+    },
+    {
+     "parentIdentifier": null,
+     "category": {
+      "chair": {}
+     },
+     "story": 0,
+     "confidence": {
+      "low": {}
+     },
+     "dimensions": [
+      0.58129895,
+      1.2633419,
+      0.63110334
+     ],
+     "identifier": "9E9B0A8E-305E-41A1-8C8C-74BEC805A237",
+     "attributes": {
+      "ChairLegType": "star",
+      "ChairBackType": "existing",
+      "ChairArmType": "existing",
+      "ChairType": "swivel"
+     },
+     "transform": [
+      0.9728731,
+      0,
+      0.23133922,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.23133925,
+      0,
+      0.9728731,
+      0,
+      2.7013125,
+      -0.15961917,
+      -1.0043354,
+      1
+     ]
+    },
+    {
+     "parentIdentifier": null,
+     "story": 0,
+     "confidence": {
+      "medium": {}
+     },
+     "transform": [
+      0.9986425,
+      0,
+      -0.052088413,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.052088376,
+      0,
+      0.99864244,
+      0,
+      5.754948,
+      -0.48441002,
+      -5.541622,
+      1
+     ],
+     "dimensions": [
+      1.6123288,
+      0.6137601,
+      0.8168451
+     ],
+     "category": {
+      "bathtub": {}
+     },
+     "identifier": "E20C5A27-6420-40EA-B0E8-2B5D34F85B9B",
+     "attributes": {}
+    },
+    {
+     "parentIdentifier": "C598DE6D-696A-474D-9FD2-3DFD2A9DC614",
+     "story": 0,
+     "confidence": {
+      "low": {}
+     },
+     "transform": [
+      0.052087814,
+      0,
+      0.99864244,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.99864244,
+      0,
+      0.052087847,
+      0,
+      8.925753,
+      -0.28643224,
+      -0.66173196,
+      1
+     ],
+     "dimensions": [
+      0.45568863,
+      1.0097158,
+      0.52783144
+     ],
+     "category": {
+      "chair": {}
+     },
+     "identifier": "7BFF1006-F0F2-41DE-8442-751252786C19",
+     "attributes": {
+      "ChairLegType": "four",
+      "ChairBackType": "existing",
+      "ChairArmType": "missing",
+      "ChairType": "dining"
+     }
+    },
+    {
+     "category": {
+      "storage": {}
+     },
+     "transform": [
+      0.9554579,
+      0,
+      -0.29512718,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.29512715,
+      0,
+      0.95545787,
+      0,
+      -0.11816661,
+      0.12489084,
+      -2.3236601,
+      1
+     ],
+     "identifier": "B9DB1F6D-2074-4AD6-BE69-EE4FE9580D1F",
+     "attributes": {
+      "StorageType": "shelf"
+     },
+     "confidence": {
+      "high": {}
+     },
+     "story": 0,
+     "parentIdentifier": null,
+     "dimensions": [
+      0.8288053,
+      1.8323619,
+      0.40380228
+     ]
+    },
+    {
+     "category": {
+      "table": {}
+     },
+     "transform": [
+      0.99860513,
+      0,
+      -0.05279791,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.052797873,
+      0,
+      0.99860513,
+      0,
+      1.9000412,
+      -0.44414136,
+      -3.9518418,
+      1
+     ],
+     "identifier": "0BAEEAA6-9A2B-43EF-A742-B8D99E9E1BFE",
+     "attributes": {
+      "TableShapeType": "rectangular",
+      "TableType": "coffee"
+     },
+     "confidence": {
+      "high": {}
+     },
+     "story": 0,
+     "parentIdentifier": null,
+     "dimensions": [
+      0.97606975,
+      0.69429755,
+      0.61590713
+     ]
+    },
+    {
+     "category": {
+      "storage": {}
+     },
+     "transform": [
+      -0.9986052,
+      0,
+      0.052797936,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.0527979,
+      0,
+      -0.9986052,
+      0,
+      1.99195,
+      -0.4273213,
+      -3.0050616,
+      1
+     ],
+     "parentIdentifier": null,
+     "dimensions": [
+      2.008789,
+      0.7279375,
+      0.4066161
+     ],
+     "story": 0,
+     "identifier": "3E8F5663-920B-4C66-B9ED-3CC5458D4E59",
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "confidence": {
+      "low": {}
+     }
+    },
+    {
+     "category": {
+      "television": {}
+     },
+     "transform": [
+      0.05209059,
+      0,
+      0.9986424,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.9986424,
+      0,
+      0.052090622,
+      0,
+      4.833862,
+      0.6289002,
+      -0.5144521,
+      1
+     ],
+     "parentIdentifier": null,
+     "dimensions": [
+      0.9201662,
+      0.53393555,
+      0.10000001
+     ],
+     "story": 0,
+     "identifier": "ABD35D5F-DD96-4B8C-9D36-C5ABD1031D3A",
+     "attributes": {},
+     "confidence": {
+      "low": {}
+     }
+    },
+    {
+     "category": {
+      "bed": {}
+     },
+     "transform": [
+      -0.9986424,
+      0,
+      0.05209051,
+      0,
+      0,
+      1.0000001,
+      0,
+      0,
+      -0.052090485,
+      0,
+      -0.9986425,
+      0,
+      0.51300097,
+      -0.4983804,
+      -0.5543308,
+      1
+     ],
+     "parentIdentifier": null,
+     "dimensions": [
+      1.7314453,
+      0.58581936,
+      1.9994283
+     ],
+     "story": 0,
+     "identifier": "58986345-D0A2-40EA-B239-3D4F207466D5",
+     "attributes": {},
+     "confidence": {
+      "low": {}
+     }
+    },
+    {
+     "category": {
+      "storage": {}
+     },
+     "transform": [
+      0.9986423,
+      0,
+      -0.052091278,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.05209124,
+      0,
+      0.99864227,
+      0,
+      -0.24996646,
+      0.30691192,
+      -5.4312835,
+      1
+     ],
+     "parentIdentifier": null,
+     "dimensions": [
+      0.9815091,
+      2.196404,
+      0.4116295
+     ],
+     "story": 0,
+     "identifier": "7D3CA52F-2971-41D9-8120-3BAC0B7848A4",
+     "attributes": {
+      "StorageType": "shelf"
+     },
+     "confidence": {
+      "high": {}
+     }
+    },
+    {
+     "category": {
+      "sink": {}
+     },
+     "transform": [
+      0.052088432,
+      0,
+      0.99864244,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      -0.9986424,
+      0,
+      0.05208846,
+      0,
+      10.559888,
+      0.02047149,
+      -1.2374263,
+      1
+     ],
+     "parentIdentifier": "BB98D945-3368-40F8-BD8E-898E54460C32",
+     "dimensions": [
+      0.526001,
+      0.23502856,
+      0.4433594
+     ],
+     "story": 0,
+     "identifier": "F382F6C6-FAA8-4512-B202-82B1A366C27A",
+     "attributes": {},
+     "confidence": {
+      "low": {}
+     }
+    },
+    {
+     "category": {
+      "sofa": {}
+     },
+     "transform": [
+      0.9986424,
+      0,
+      -0.052090365,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.052090332,
+      0,
+      0.9986424,
+      0,
+      1.7848603,
+      -0.27034447,
+      -5.236368,
+      1
+     ],
+     "parentIdentifier": null,
+     "dimensions": [
+      2.4853516,
+      1.0418913,
+      1.0129229
+     ],
+     "story": 0,
+     "identifier": "F3BB066C-BD46-412C-A4A1-764D2077D97C",
+     "attributes": {
+      "SofaType": "rectangular"
+     },
+     "confidence": {
+      "medium": {}
+     }
+    },
+    {
+     "category": {
+      "storage": {}
+     },
+     "transform": [
+      0.9986425,
+      0,
+      -0.052090406,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.05209037,
+      0,
+      0.99864244,
+      0,
+      8.306592,
+      1.4145514,
+      -2.4584327,
+      1
+     ],
+     "parentIdentifier": null,
+     "dimensions": [
+      0.8146973,
+      0.5583496,
+      0.7043458
+     ],
+     "story": 0,
+     "identifier": "373954EE-064C-4CB9-A0A9-E0095116BFA9",
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "confidence": {
+      "low": {}
+     }
+    },
+    {
+     "story": 0,
+     "transform": [
+      0.9986423,
+      0,
+      -0.052090745,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.052090712,
+      0,
+      0.9986423,
+      0,
+      9.537467,
+      1.2185305,
+      -2.6695395,
+      1
+     ],
+     "confidence": {
+      "high": {}
+     },
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "category": {
+      "storage": {}
+     },
+     "parentIdentifier": null,
+     "identifier": "348A4CD9-3DA6-493F-B96E-1D3F77506298",
+     "dimensions": [
+      1.7161076,
+      0.98496604,
+      0.45172128
+     ]
+    },
+    {
+     "story": 0,
+     "transform": [
+      0.052090406,
+      0,
+      0.99864227,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      -0.9986422,
+      0,
+      0.052090436,
+      0,
+      10.532511,
+      -0.32665214,
+      -1.8142736,
+      1
+     ],
+     "confidence": {
+      "high": {}
+     },
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "category": {
+      "storage": {}
+     },
+     "parentIdentifier": null,
+     "identifier": "BB98D945-3368-40F8-BD8E-898E54460C32",
+     "dimensions": [
+      2.243763,
+      0.9292759,
+      0.6423101
+     ]
+    },
+    {
+     "story": 0,
+     "transform": [
+      -0.052090313,
+      0,
+      -0.9986424,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.9986423,
+      0,
+      -0.052090343,
+      0,
+      8.5671835,
+      -0.30034173,
+      -0.6430284,
+      1
+     ],
+     "confidence": {
+      "low": {}
+     },
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "category": {
+      "storage": {}
+     },
+     "parentIdentifier": null,
+     "identifier": "C598DE6D-696A-474D-9FD2-3DFD2A9DC614",
+     "dimensions": [
+      1.2001953,
+      0.9818967,
+      0.8764652
+     ]
+    },
+    {
+     "story": 0,
+     "transform": [
+      -0.052088793,
+      0,
+      -0.99864244,
+      0,
+      0,
+      1.0000001,
+      0,
+      0,
+      0.99864256,
+      0,
+      -0.052088834,
+      0,
+      5.3545804,
+      -0.3350371,
+      -4.703937,
+      1
+     ],
+     "confidence": {
+      "medium": {}
+     },
+     "attributes": {},
+     "category": {
+      "washerDryer": {}
+     },
+     "parentIdentifier": null,
+     "identifier": "3947259E-EE4F-4D9B-B013-884BDE50E43E",
+     "dimensions": [
+      0.6933035,
+      0.9125059,
+      0.6611325
+     ]
+    },
+    {
+     "story": 0,
+     "transform": [
+      0.99864227,
+      0,
+      -0.05209181,
+      0,
+      0,
+      1.0000001,
+      0,
+      0,
+      0.052091785,
+      0,
+      0.9986424,
+      0,
+      7.457929,
+      -0.3648444,
+      -5.650719,
+      1
+     ],
+     "confidence": {
+      "medium": {}
+     },
+     "attributes": {},
+     "category": {
+      "toilet": {}
+     },
+     "parentIdentifier": null,
+     "identifier": "1EBAC46C-3227-470E-B503-0E2DFA234032",
+     "dimensions": [
+      0.4051512,
+      0.85289145,
+      0.7763588
+     ]
+    },
+    {
+     "story": 0,
+     "transform": [
+      0.9986053,
+      0,
+      -0.05279798,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.052797943,
+      0,
+      0.9986053,
+      0,
+      2.8166428,
+      0.40083018,
+      -2.3538353,
+      1
+     ],
+     "confidence": {
+      "low": {}
+     },
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "category": {
+      "storage": {}
+     },
+     "parentIdentifier": null,
+     "identifier": "5712B3B7-E339-416A-B258-7C061CBB0A0E",
+     "dimensions": [
+      2.4220586,
+      2.3842406,
+      0.6843121
+     ]
+    },
+    {
+     "story": 0,
+     "transform": [
+      0.99864227,
+      0,
+      -0.052091315,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.05209128,
+      0,
+      0.99864227,
+      0,
+      9.435099,
+      0.019682981,
+      -2.5142667,
+      1
+     ],
+     "confidence": {
+      "low": {}
+     },
+     "attributes": {},
+     "category": {
+      "sink": {}
+     },
+     "parentIdentifier": "CCFB7F08-F2D4-4024-9C72-7FE9835DF0B7",
+     "identifier": "3DEA599D-15B9-49F4-9A83-562053021CA3",
+     "dimensions": [
+      0.62280166,
+      0.23660558,
+      0.47424296
+     ]
+    },
+    {
+     "story": 0,
+     "transform": [
+      0.9986424,
+      0,
+      -0.052090455,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.052090418,
+      0,
+      0.9986423,
+      0,
+      9.436966,
+      -0.32665214,
+      -2.5303419,
+      1
+     ],
+     "confidence": {
+      "medium": {}
+     },
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "category": {
+      "storage": {}
+     },
+     "parentIdentifier": null,
+     "identifier": "CCFB7F08-F2D4-4024-9C72-7FE9835DF0B7",
+     "dimensions": [
+      1.4890963,
+      0.9292759,
+      0.6428224
+     ]
+    },
+    {
+     "story": 0,
+     "transform": [
+      0.052090906,
+      0,
+      0.9986424,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.9986424,
+      0,
+      0.05209094,
+      0,
+      4.5749598,
+      0.3661622,
+      -5.1304464,
+      1
+     ],
+     "confidence": {
+      "medium": {}
+     },
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "category": {
+      "storage": {}
+     },
+     "parentIdentifier": null,
+     "identifier": "79DE48C9-8CA4-421B-B6E2-EABEF0E4259F",
+     "dimensions": [
+      1.5151523,
+      2.3149047,
+      0.54492193
+     ]
+    },
+    {
+     "dimensions": [
+      0.4556886,
+      1.0097158,
+      0.52783203
+     ],
+     "confidence": {
+      "low": {}
+     },
+     "parentIdentifier": "C598DE6D-696A-474D-9FD2-3DFD2A9DC614",
+     "transform": [
+      -0.052089907,
+      0,
+      -0.9986423,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.9986423,
+      0,
+      -0.05208994,
+      0,
+      8.208612,
+      -0.28643215,
+      -0.6243247,
+      1
+     ],
+     "attributes": {
+      "ChairLegType": "four",
+      "ChairBackType": "existing",
+      "ChairArmType": "missing",
+      "ChairType": "dining"
+     },
+     "story": 0,
+     "category": {
+      "chair": {}
+     },
+     "identifier": "99A27807-87C6-4D51-BD97-55A7929F4BA2"
+    },
+    {
+     "dimensions": [
+      2.0547707,
+      0.98496604,
+      0.40830877
+     ],
+     "confidence": {
+      "high": {}
+     },
+     "parentIdentifier": null,
+     "transform": [
+      0.052090675,
+      0,
+      0.9986424,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.9986424,
+      0,
+      0.05209071,
+      0,
+      10.644459,
+      1.2185305,
+      -1.9142954,
+      1
+     ],
+     "attributes": {
+      "StorageType": "cabinet"
+     },
+     "story": 0,
+     "category": {
+      "storage": {}
+     },
+     "identifier": "D62205CF-E551-4301-90B0-1B1412625090"
+    },
+    {
+     "dimensions": [
+      2.5303075,
+      0.97103864,
+      1.10053
+     ],
+     "confidence": {
+      "medium": {}
+     },
+     "parentIdentifier": null,
+     "transform": [
+      -0.99864244,
+      0,
+      0.052090503,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      -0.052090466,
+      0,
+      -0.9986424,
+      0,
+      6.481931,
+      -0.30577075,
+      -0.41561916,
+      1
+     ],
+     "attributes": {
+      "SofaType": "rectangular"
+     },
+     "story": 0,
+     "category": {
+      "sofa": {}
+     },
+     "identifier": "EEFDCAB7-BD0D-4A98-BC4D-A10663739E49"
+    },
+    {
+     "dimensions": [
+      0.63452184,
+      1.8796139,
+      0.7167969
+     ],
+     "confidence": {
+      "medium": {}
+     },
+     "parentIdentifier": null,
+     "transform": [
+      0.99864227,
+      0,
+      -0.05209085,
+      0,
+      0,
+      1.0000001,
+      0,
+      0,
+      0.052090824,
+      0,
+      0.9986424,
+      0,
+      8.355657,
+      0.1485169,
+      -2.4721553,
+      1
+     ],
+     "attributes": {},
+     "story": 0,
+     "category": {
+      "refrigerator": {}
+     },
+     "identifier": "DE4F924A-8CDE-49F1-856F-4C70E348330D"
+    }
+   ],
+   "openings": [],
+   "windows": [
+    {
+     "dimensions": [
+      1.3341347,
+      0.39093876,
+      0
+     ],
+     "identifier": "54614F1E-DC34-4F44-B578-06196B5190AB",
+     "category": {
+      "window": {}
+     },
+     "transform": [
+      -0.9984376,
+      0,
+      0.055876676,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.05587665,
+      0,
+      -0.9984377,
+      0,
+      6.5900826,
+      1.2700578,
+      0.12165589,
+      1
+     ],
+     "completedEdges": [],
+     "polygonCorners": [],
+     "curve": null,
+     "confidence": {
+      "medium": {}
+     },
+     "parentIdentifier": "EA1C8F45-BC04-4861-9505-DE0F2B68ABF5",
+     "story": 0
+    },
+    {
+     "dimensions": [
+      1.372253,
+      0.31527305,
+      0
+     ],
+     "identifier": "3A5CA995-B4D3-436A-BB46-510B592C7202",
+     "category": {
+      "window": {}
+     },
+     "transform": [
+      -0.99843764,
+      0,
+      0.055876683,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -0.05587665,
+      0,
+      -0.99843764,
+      0,
+      9.133664,
+      1.2826686,
+      -0.020693462,
+      1
+     ],
+     "completedEdges": [],
+     "polygonCorners": [],
+     "curve": null,
+     "confidence": {
+      "medium": {}
+     },
+     "parentIdentifier": "EA1C8F45-BC04-4861-9505-DE0F2B68ABF5",
+     "story": 0
+    },
+    {
+     "dimensions": [
+      1.425766,
+      1.3999734,
+      0
+     ],
+     "identifier": "308F1035-5BE0-4515-8F4A-EA2FE458AC4B",
+     "category": {
+      "window": {}
+     },
+     "transform": [
+      -0.055876486,
+      0,
+      -0.99843764,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.99843764,
+      0,
+      -0.05587652,
+      0,
+      -0.5064539,
+      0.6944417,
+      -1.0439069,
+      1
+     ],
+     "completedEdges": [],
+     "polygonCorners": [],
+     "curve": null,
+     "confidence": {
+      "high": {}
+     },
+     "parentIdentifier": "28CE6FFA-626D-4B9F-B5C6-67149EE2CE79",
+     "story": 0
+    },
+    {
+     "dimensions": [
+      1.405859,
+      1.3132256,
+      0
+     ],
+     "identifier": "6F50C541-88B8-4FFA-97EF-B74854823105",
+     "category": {
+      "window": {}
+     },
+     "transform": [
+      -0.055876628,
+      0,
+      -0.9984376,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.9984377,
+      0,
+      -0.05587667,
+      0,
+      -0.67649376,
+      0.7991028,
+      -4.0822864,
+      1
+     ],
+     "completedEdges": [],
+     "polygonCorners": [],
+     "curve": null,
+     "confidence": {
+      "high": {}
+     },
+     "parentIdentifier": "7B72AAA3-920E-4903-A038-324FC49D2C25",
+     "story": 0
+    },
+    {
+     "dimensions": [
+      1.3335934,
+      0.35538697,
+      0
+     ],
+     "identifier": "A9BA1105-189C-47DD-A3C9-5E5414DFDA1C",
+     "category": {
+      "window": {}
+     },
+     "transform": [
+      0.999406,
+      0,
+      -0.03446258,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.03446254,
+      0,
+      0.9994059,
+      0,
+      0.9545852,
+      1.4333975,
+      -5.7295785,
+      1
+     ],
+     "completedEdges": [],
+     "polygonCorners": [],
+     "curve": null,
+     "confidence": {
+      "medium": {}
+     },
+     "parentIdentifier": "10CB24CA-519F-462D-BA70-03427BBB9594",
+     "story": 0
+    },
+    {
+     "dimensions": [
+      1.3208929,
+      0.3173101,
+      0
+     ],
+     "identifier": "CA556BAB-7EED-46A0-986C-C7A7F21BC298",
+     "category": {
+      "window": {}
+     },
+     "transform": [
+      0.999406,
+      0,
+      -0.034463048,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.03446301,
+      0,
+      0.9994059,
+      0,
+      3.6265352,
+      1.4397439,
+      -5.8217163,
+      1
+     ],
+     "completedEdges": [],
+     "polygonCorners": [],
+     "curve": null,
+     "confidence": {
+      "medium": {}
+     },
+     "parentIdentifier": "10CB24CA-519F-462D-BA70-03427BBB9594",
+     "story": 0
+    },
+    {
+     "dimensions": [
+      1.2864208,
+      0.35256982,
+      0
+     ],
+     "identifier": "3C19747B-B40D-4923-8B87-36D4A4E10228",
+     "category": {
+      "window": {}
+     },
+     "transform": [
+      0.99785745,
+      0,
+      -0.06542522,
+      0,
+      0,
+      0.99999994,
+      0,
+      0,
+      0.06542518,
+      0,
+      0.9978574,
+      0,
+      6.153383,
+      1.3068392,
+      -5.947148,
+      1
+     ],
+     "completedEdges": [],
+     "polygonCorners": [],
+     "curve": null,
+     "confidence": {
+      "high": {}
+     },
+     "parentIdentifier": "E8B98668-E343-44D7-B6C1-0EAD01804709",
+     "story": 0
+    }
+   ]
+  }
+ ],
+ "openings": [],
+ "floors": [
+  {
+   "parentIdentifier": null,
+   "completedEdges": [],
+   "category": {
+    "floor": {}
+   },
+   "story": 0,
+   "polygonCorners": [
+    [
+     -5.6958184,
+     -3.057233,
+     5.9604645e-08
+    ],
+    [
+     -5.6955194,
+     -0.06869292,
+     5.9604645e-08
+    ],
+    [
+     -5.6952066,
+     3.0583723,
+     5.9604645e-08
+    ],
+    [
+     -0.008104324,
+     3.0578024,
+     5.9604645e-08
+    ],
+    [
+     2.0659575,
+     3.0575893,
+     5.9604645e-08
+    ],
+    [
+     2.936943,
+     3.0575025,
+     5.9604645e-08
+    ],
+    [
+     2.936798,
+     1.5995243,
+     5.9604645e-08
+    ],
+    [
+     2.9366283,
+     -0.08653402,
+     5.9604645e-08
+    ],
+    [
+     5.695818,
+     -0.08680987,
+     5.9604645e-08
+    ],
+    [
+     5.6955204,
+     -3.0583727,
+     5.9604645e-08
+    ],
+    [
+     -0.008731842,
+     -3.0578022,
+     5.9604645e-08
+    ]
+   ],
+   "identifier": "16A0C53C-914C-4FFB-9A8E-D01843D7858B",
+   "curve": null,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.9986372,
+    0,
+    -0.05219051,
+    0,
+    -0.052190468,
+    0,
+    -0.99863714,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5.096287,
+    -0.7912901,
+    -2.854288,
+    1
+   ],
+   "dimensions": [
+    11.391637,
+    6.116745,
+    0
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "parentIdentifier": "85BC11BF-0BF2-4BC8-B5C1-8B48E83B8A1B",
+   "completedEdges": [],
+   "category": {
+    "door": {
+     "isOpen": false
+    }
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "0BC43D95-A1FA-427F-B125-8B10C380E5BA",
+   "curve": null,
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    0.99864244,
+    0,
+    -0.052088793,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.05208876,
+    0,
+    0.99864244,
+    0,
+    6.049005,
+    0.23835345,
+    -4.3930354,
+    1
+   ],
+   "dimensions": [
+    0.6220334,
+    2.059287,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "D7A97650-42D4-4217-A8F7-D4ADD1B19D42",
+   "completedEdges": [],
+   "category": {
+    "door": {
+     "isOpen": false
+    }
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "1BE67B61-AC3C-459E-B3D4-ECA71D61F540",
+   "curve": null,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.052090414,
+    0,
+    0.99864244,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.99864244,
+    0,
+    0.052090447,
+    0,
+    7.9851966,
+    0.18755944,
+    -3.845828,
+    1
+   ],
+   "dimensions": [
+    0.8537639,
+    1.957699,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "14B602F9-B9E7-4037-B8DB-E5F87031F37C",
+   "completedEdges": [],
+   "category": {
+    "door": {
+     "isOpen": false
+    }
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "F71EC5A3-4DA3-49B8-A2F7-A235F9A9DAA2",
+   "curve": null,
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    0.98368365,
+    0,
+    -0.17990786,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.17990781,
+    0,
+    0.9836835,
+    0,
+    7.5849013,
+    0.25030488,
+    -4.538936,
+    1
+   ],
+   "dimensions": [
+    0.62787443,
+    2.08319,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "6E2A416D-0283-43F8-B805-A86CDCDD5D5F",
+   "completedEdges": [],
+   "category": {
+    "door": {
+     "isOpen": true
+    }
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "62CB6080-D414-42D3-B175-6635D46F53BC",
+   "curve": null,
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    -0.052087076,
+    0,
+    -0.9986425,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.9986425,
+    0,
+    -0.05208711,
+    0,
+    5.137013,
+    0.22938974,
+    -1.9118805,
+    1
+   ],
+   "dimensions": [
+    0.76049465,
+    2.0413594,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "D0CA7DAE-0D95-4BF0-B79D-918F00D16B48",
+   "completedEdges": [],
+   "category": {
+    "door": {
+     "isOpen": true
+    }
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "1E0A5E8D-E505-47D0-A5AD-2224C41C6036",
+   "curve": null,
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    -0.052087843,
+    0,
+    -0.9986424,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.99864244,
+    0,
+    -0.05208788,
+    0,
+    5.031626,
+    0.25926852,
+    -3.9324112,
+    1
+   ],
+   "dimensions": [
+    0.78210485,
+    2.1011171,
+    0
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "parentIdentifier": "EA1C8F45-BC04-4861-9505-DE0F2B68ABF5",
+   "completedEdges": [],
+   "category": {
+    "window": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "54614F1E-DC34-4F44-B578-06196B5190AB",
+   "curve": null,
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    -0.9986424,
+    0,
+    0.05209061,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.052090578,
+    0,
+    -0.9986424,
+    0,
+    6.5759153,
+    1.2700578,
+    0.1304922,
+    1
+   ],
+   "dimensions": [
+    1.3369331,
+    0.39093876,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "EA1C8F45-BC04-4861-9505-DE0F2B68ABF5",
+   "completedEdges": [],
+   "category": {
+    "window": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "3A5CA995-B4D3-436A-BB46-510B592C7202",
+   "curve": null,
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    -0.9986423,
+    0,
+    0.052090604,
+    0,
+    0,
+    1,
+    0,
+    0,
+    -0.05209057,
+    0,
+    -0.9986423,
+    0,
+    9.125356,
+    1.2826686,
+    -0.0024902937,
+    1
+   ],
+   "dimensions": [
+    1.3751314,
+    0.31527305,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "28CE6FFA-626D-4B9F-B5C6-67149EE2CE79",
+   "completedEdges": [],
+   "category": {
+    "window": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "308F1035-5BE0-4515-8F4A-EA2FE458AC4B",
+   "curve": null,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    -0.052090507,
+    0,
+    -0.9986424,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.9986424,
+    0,
+    -0.05209054,
+    0,
+    -0.51282793,
+    0.6944417,
+    -1.0494896,
+    1
+   ],
+   "dimensions": [
+    1.41422,
+    1.3999734,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "7B72AAA3-920E-4903-A038-324FC49D2C25",
+   "completedEdges": [],
+   "category": {
+    "window": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "6F50C541-88B8-4FFA-97EF-B74854823105",
+   "curve": null,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    -0.052090615,
+    0,
+    -0.99864227,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.9986424,
+    0,
+    -0.052090656,
+    0,
+    -0.6693306,
+    0.7991028,
+    -4.049846,
+    1
+   ],
+   "dimensions": [
+    1.3820509,
+    1.3132256,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "10CB24CA-519F-462D-BA70-03427BBB9594",
+   "completedEdges": [],
+   "category": {
+    "window": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "A9BA1105-189C-47DD-A3C9-5E5414DFDA1C",
+   "curve": null,
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    0.99864244,
+    0,
+    -0.05209051,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.052090473,
+    0,
+    0.9986424,
+    0,
+    0.9669831,
+    1.4333975,
+    -5.7008567,
+    1
+   ],
+   "dimensions": [
+    1.332914,
+    0.35538697,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "10CB24CA-519F-462D-BA70-03427BBB9594",
+   "completedEdges": [],
+   "category": {
+    "window": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "CA556BAB-7EED-46A0-986C-C7A7F21BC298",
+   "curve": null,
+   "confidence": {
+    "medium": {}
+   },
+   "transform": [
+    0.9986423,
+    0,
+    -0.052090224,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.052090194,
+    0,
+    0.9986424,
+    0,
+    3.6355312,
+    1.4397439,
+    -5.8400517,
+    1
+   ],
+   "dimensions": [
+    1.3202201,
+    0.3173101,
+    0
+   ]
+  },
+  {
+   "parentIdentifier": "E8B98668-E343-44D7-B6C1-0EAD01804709",
+   "completedEdges": [],
+   "category": {
+    "window": {}
+   },
+   "story": 0,
+   "polygonCorners": [],
+   "identifier": "3C19747B-B40D-4923-8B87-36D4A4E10228",
+   "curve": null,
+   "confidence": {
+    "high": {}
+   },
+   "transform": [
+    0.99864244,
+    0,
+    -0.052087937,
+    0,
+    0,
+    0.99999994,
+    0,
+    0,
+    0.052087907,
+    0,
+    0.9986425,
+    0,
+    6.1578107,
+    1.3068392,
+    -5.9716134,
+    1
+   ],
+   "dimensions": [
+    1.2823625,
+    0.35256982,
+    0
+   ]
+  }
+ ],
+ "version": 2,
+ "sections": [
+  {
+   "label": "livingRoom",
+   "story": 0,
+   "center": [
+    3.987534,
+    0.5121883,
+    -3.372365
+   ]
+  },
+  {
+   "label": "bedroom",
+   "story": 0,
+   "center": [
+    2.2837868,
+    0.5121883,
+    -1.082658
+   ]
+  },
+  {
+   "label": "kitchen",
+   "story": 0,
+   "center": [
+    9.397148,
+    0.5121883,
+    -1.4821018
+   ]
+  },
+  {
+   "label": "bathroom",
+   "story": 0,
+   "center": [
+    6.396482,
+    0.5121883,
+    -5.264845
+   ]
+  }
+ ]
+}
