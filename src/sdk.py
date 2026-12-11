@@ -117,6 +117,49 @@ def set_base_url_for_provider(provider, url):
     _settings.instance().set_base_url_for_provider(provider, url)
 
 
+def get_server():
+    """``(address, token)`` of the Daedalus server, ``''`` where unset."""
+    return _settings.instance().get_server()
+
+
+def set_server(address, token):
+    """Store the Daedalus server's address and token."""
+    _settings.instance().set_server(address, token)
+
+
+def test_server(address, token):
+    """The status `GET /v1/health` reports; raises if the server does not answer."""
+    from core import daedalus_server
+
+    return daedalus_server.health(address, token)
+
+
+def _server():
+    address, token = get_server()
+    if not address:
+        raise ValueError("Set the Daedalus server's address and token in Preferences, Daedalus, Server.")
+    return address, token
+
+
+def list_scans():
+    """``[{id, created_at, rooms}]`` of the scans on the Daedalus server, newest first."""
+    from core import daedalus_server
+
+    return daedalus_server.scans(*_server())
+
+
+def open_scan(scan_id):
+    """Download scan *scan_id* into the user's data directory and open it as the active Document."""
+    import FreeCAD
+    from core import daedalus_server
+
+    directory = os.path.join(FreeCAD.getUserAppDataDir(), "Daedalus", "scans")
+    os.makedirs(directory, exist_ok=True)
+    path = os.path.join(directory, scan_id + ".FCStd")
+    daedalus_server.download(*_server(), scan_id, path)
+    return FreeCAD.openDocument(path)
+
+
 def get_domain():
     return _settings.instance().get_domain()
 

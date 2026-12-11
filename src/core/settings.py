@@ -114,6 +114,16 @@ class Settings:
         """Return the stored server address for *provider*, or '' if not set."""
         return self.get_base_urls().get(provider, "")
 
+    def get_server(self) -> tuple:
+        """The Daedalus server's ``(address, token)`` from its Preferences section, ``''`` where unset."""
+        group = self._grp()
+        return group.GetString("ServerAddress", ""), group.GetString("ServerToken", "")
+
+    def set_server(self, address: str, token: str):
+        group = self._grp()
+        group.SetString("ServerAddress", (address or "").strip())
+        group.SetString("ServerToken", (token or "").strip())
+
     def get_providers(self) -> list:
         """The catalog's providers, then each name the user added on the Providers page and stored a key or an address under."""
         from core import model_catalog
