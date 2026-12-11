@@ -13,20 +13,6 @@ is a live parametric feature tree you can keep editing, not a dead mesh or an ST
 > seven agents through a group chat. This runs one agent loop instead, with a kernel that
 > rehearses every Step and an Assertion that must hold before the run may finish.
 
-## Documentation
-
-Everything about the project lives in the YouTrack knowledge base:
-
-- [Overview](https://andriipytel.youtrack.cloud/articles/DAE-A-3): what Daedalus is, the Domains, how a run works, where to find what
-- [Getting started](https://andriipytel.youtrack.cloud/articles/DAE-A-99): install, run from a script, run the gateway, test the panel by hand
-- [Architecture](https://andriipytel.youtrack.cloud/articles/DAE-A-106): the agent loop, the Domains, the kernel, Apply, Lint, Tools, Events
-- [Features](https://andriipytel.youtrack.cloud/articles/DAE-A-2), [Benchmarks and measurement](https://andriipytel.youtrack.cloud/articles/DAE-A-116)
-- [Glossary](https://andriipytel.youtrack.cloud/articles/DAE-A-1), [Architecture Decisions](https://andriipytel.youtrack.cloud/articles/DAE-A-5), [Changelog](https://andriipytel.youtrack.cloud/articles/DAE-A-56)
-
-Work is tracked in YouTrack project DAE.
-
----
-
 ## Install
 
 FreeCAD 1.0, Python 3.11.

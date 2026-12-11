@@ -343,8 +343,8 @@ class ApplyPipeline:
         """
         The reason this Step may not be applied, or None. Deleting something
         theirs, and deleting the model, are separate: ownership does not
-        cover the second one. `deleted` is the kernel's own run's answer
-        (DAE-A-53), read against the Document before its transaction runs.
+        cover the second one. `deleted` is what the kernel's rehearsal of the
+        Step deleted, read against the Document before its transaction runs.
         """
         return self._not_ours(deleted) or self._a_rebuild(deleted, doc)
 
