@@ -1,5 +1,5 @@
 """
-`POST /v1/scans` takes the JSON of a RoomPlan scan as the body and answers 202 with the Run that builds its BIM Document, in a Session of its own.
+`POST /v1/scans` takes the JSON of a RoomPlan scan as the body and answers 202 with the Run that builds its BIM Document, in a Session of its own; the Run's artifacts are the checkpoint and the scan report at `/v1/runs/{id}/report`.
 
 The scan is stored as the blob `scan.json` and attached to the Run, so the worker finds it where it finds any attachment; a body that is not JSON, or whose `version` is not in `VERSIONS`, is refused before any Session exists.
 """

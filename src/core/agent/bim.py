@@ -65,11 +65,12 @@ def length(wall):
 
 
 doc.recompute()
-objects = [o for o in doc.Objects if arch_type(o)]
+objects = [o for o in doc.Objects if arch_type(o) and hasattr(o, "Shape")]
 
 
 def solid(obj):
-    return obj.Shape if not obj.Shape.isNull() else None
+    shape = getattr(obj, "Shape", None)
+    return shape if shape is not None and not shape.isNull() else None
 
 
 def signature(obj):

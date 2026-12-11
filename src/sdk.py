@@ -383,11 +383,12 @@ class Client:
         return written
 
     def import_scan(self, scan):
-        """Build the flat of *scan*, a decoded RoomPlan JSON, into this Client's Document with no model call."""
+        """Build the flat of *scan*, a decoded RoomPlan JSON, into this Client's Document with no model call, and hand back its report: the surfaces the scan was unsure of."""
         from core import scan as importer
 
         flat = importer.plan(scan)
         self.dispatch(lambda: importer.build(self.document, flat))
+        return importer.report(flat)
 
     def has_solid(self):
         """Whether this Client's Document holds a solid; a document without one has no STEP to write."""
